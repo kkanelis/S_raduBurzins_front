@@ -17,7 +17,7 @@ function personNames(value) {
 
 function surnameStem(name) {
   let normalized = normalizedName(name);
-  for (const suffix of ['is', 'us', 'as', 'es', 'os', 'a', 'e', 'i', 's', 'š']) {
+  for (const suffix of ['ji', 'is', 'us', 'as', 'es', 'os', 'a', 'e', 'i', 's', 'š']) {
     if (normalized.endsWith(suffix)) {
       const stem = normalized.slice(0, -suffix.length);
       if (stem.length >= 3) return stem;
