@@ -1,8 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import api from '../../../services/api';
-import { calendarMonthQueryKey, fetchCalendarMonth } from '../../Calendar/calendarApi';
+import {
+  calendarMonthQueryKey,
+  fetchCalendarMonth,
+  getCalendarMonthsInRange,
+} from '../../Calendar/calendarApi';
 
 function formatDateKey(date) {
   const year = date.getFullYear();
@@ -20,15 +24,22 @@ function RegWelcome() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const todayKey = formatDateKey(today);
-  const nextMonthDate = new Date(today.getFullYear(), today.getMonth() + 1, 1);
-  const { data: currentMonthData, isLoading: loadingCurrentMonth, isError: currentMonthError } = useQuery({
-    queryKey: calendarMonthQueryKey(today.getFullYear(), today.getMonth() + 1),
-    queryFn: () => fetchCalendarMonth(today.getFullYear(), today.getMonth() + 1),
+  const calendarMonths = useMemo(() => {
+    const startDate = new Date(`${todayKey}T12:00:00`);
+    const endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + 120);
+    return getCalendarMonthsInRange(startDate, endDate);
+  }, [todayKey]);
+  const monthQueries = useQueries({
+    queries: calendarMonths.map(({ year, month }) => ({
+      queryKey: calendarMonthQueryKey(year, month),
+      queryFn: () => fetchCalendarMonth(year, month),
+    })),
   });
-  const { data: nextMonthData, isLoading: loadingNextMonth, isError: nextMonthError } = useQuery({
-    queryKey: calendarMonthQueryKey(nextMonthDate.getFullYear(), nextMonthDate.getMonth() + 1),
-    queryFn: () => fetchCalendarMonth(nextMonthDate.getFullYear(), nextMonthDate.getMonth() + 1),
-  });
+  const monthData = monthQueries.map((query) => query.data);
+  const currentMonthData = monthData[0];
+  const loadingCurrentMonth = monthQueries[0]?.isLoading || false;
+  const currentMonthError = monthQueries[0]?.isError || false;
   const { data: surnameDaysResponse = [], isLoading: loadingSurnameDays, isError: surnameDaysError } = useQuery({
     queryKey: ['surnames'],
     queryFn: async () => {
@@ -40,10 +51,7 @@ function RegWelcome() {
   const upcomingDates = useMemo(() => {
     const lastDate = new Date(`${todayKey}T12:00:00`);
     lastDate.setDate(lastDate.getDate() + 120);
-    const days = [
-      ...Object.values(currentMonthData?.days || {}),
-      ...Object.values(nextMonthData?.days || {}),
-    ];
+    const days = monthData.flatMap((data) => Object.values(data?.days || {}));
     const items = [];
 
     days.forEach((day) => {
@@ -90,15 +98,15 @@ function RegWelcome() {
     });
 
     return items.sort((first, second) => first.date - second.date || first.title.localeCompare(second.title, 'lv'));
-  }, [currentMonthData, nextMonthData, todayKey]);
+  }, [monthData, todayKey]);
 
   const upcomingFamilyDays = upcomingDates.slice(0, 5);
   const todayHighlights = useMemo(() => {
     return upcomingDates.filter((item) => item.dateKey === todayKey);
   }, [todayKey, upcomingDates]);
 
-  const loading = loadingCurrentMonth || loadingNextMonth;
-  const hasError = currentMonthError || nextMonthError;
+  const loading = monthQueries.some((query) => query.isLoading);
+  const hasError = monthQueries.some((query) => query.isError);
   const todayData = currentMonthData?.days?.[todayKey];
   const todaysNameDays = todayData?.name_days || [];
   const todaysSurnameDays = Array.isArray(surnameDaysResponse)
