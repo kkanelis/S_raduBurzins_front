@@ -67,11 +67,11 @@ function ProfilePopup({ user, onClose }) {
       : 'border-4 border-white/90';
 
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section role="dialog" aria-modal="true" aria-label={`${user.first_name} ${user.last_name} profils`} className="relative max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto rounded-[1.75rem] shadow-[0_30px_90px_rgba(20,12,20,0.35)]" style={{ backgroundColor: active.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.png)' : undefined, backgroundSize: 'cover', color: active.text }}>
-        <button type="button" onClick={onClose} className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#2d232e]/75 text-xl text-white shadow-lg backdrop-blur" aria-label="Aizvērt profilu">×</button>
+    <div className="modal-backdrop profile-modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <section role="dialog" aria-modal="true" aria-label={`${user.first_name} ${user.last_name} profils`} className="profile-modal-dialog relative w-full max-w-3xl overflow-y-auto rounded-2xl shadow-[0_30px_90px_rgba(20,12,20,0.35)] sm:rounded-[1.75rem]" style={{ backgroundColor: active.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.png)' : undefined, backgroundSize: 'cover', color: active.text }}>
+        <button type="button" onClick={onClose} className="absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#2d232e]/75 text-xl text-white shadow-lg backdrop-blur sm:right-3 sm:top-3" aria-label="Aizvērt profilu">×</button>
 
-        <div className="relative h-44 overflow-hidden sm:h-56" style={{ background: coverUrl && !birthday ? 'transparent' : `linear-gradient(135deg, ${active.accent}, ${active.background})` }}>
+        <div className="relative h-28 overflow-hidden sm:h-56" style={{ background: coverUrl && !birthday ? 'transparent' : `linear-gradient(135deg, ${active.accent}, ${active.background})` }}>
           {coverUrl && (
             <img
               src={coverUrl}
@@ -94,63 +94,63 @@ function ProfilePopup({ user, onClose }) {
             <>
               <img src="/images/profile/birthday/confetti.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95" />
               <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-[#fff1ad]/70 bg-[#fff4c7]/95 px-3 py-2 text-xs font-black text-[#6f4a16] shadow-[0_8px_24px_rgba(92,57,20,.18)] backdrop-blur">🎉 Šodien dzimšanas diena</div>
-              <img src="/images/profile/birthday/balloons.png" alt="" className="pointer-events-none absolute right-[-15px] bottom-[-34px] h-48 w-48 object-contain" />
-              <img src="/images/profile/birthday/birthday-cake.png" alt="" className="pointer-events-none absolute bottom-[-28px] left-[44%] h-28 w-28 object-contain" />
+              <img src="/images/profile/birthday/balloons.png" alt="" className="pointer-events-none absolute right-[-15px] bottom-[-18px] h-32 w-32 object-contain sm:bottom-[-34px] sm:h-48 sm:w-48" />
+              <img src="/images/profile/birthday/birthday-cake.png" alt="" className="pointer-events-none absolute bottom-[-16px] left-[44%] h-20 w-20 object-contain sm:bottom-[-28px] sm:h-28 sm:w-28" />
             </>
           )}
         </div>
 
-        <div className="relative z-10 -mt-16 px-5 pb-6 sm:px-8 sm:pb-8">
+        <div className="relative z-10 -mt-10 px-4 pb-4 sm:-mt-16 sm:px-8 sm:pb-8">
           {birthday ? (
-            <div className="relative h-32 w-32 sm:h-36 sm:w-36">
+            <div className="relative h-24 w-24 sm:h-36 sm:w-36">
               <div className="absolute inset-[14%] overflow-hidden rounded-full text-3xl font-black" style={{ background: avatarUrl ? '#fff' : active.accent, color: avatarUrl ? active.text : active.background }}>
                 {avatarUrl ? <img src={avatarUrl} alt={`${user.first_name} ${user.last_name}`} className="h-full w-full rounded-full object-cover" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none'; }} /> : <div className="flex h-full items-center justify-center">{initials}</div>}
               </div>
             </div>
           ) : (
-            <div className={`relative z-10 flex h-28 w-28 items-center justify-center rounded-full text-3xl font-black sm:h-32 sm:w-32 ${frameClass}`} style={{ borderColor: active.accent, background: avatarUrl ? '#fff' : active.accent, color: avatarUrl ? active.text : active.background }}>
+            <div className={`relative z-10 flex h-20 w-20 items-center justify-center rounded-full text-2xl font-black sm:h-32 sm:w-32 sm:text-3xl ${frameClass}`} style={{ borderColor: active.accent, background: avatarUrl ? '#fff' : active.accent, color: avatarUrl ? active.text : active.background }}>
               {avatarUrl ? <img src={avatarUrl} alt={`${user.first_name} ${user.last_name}`} className="h-full w-full rounded-full object-cover" /> : initials}
             </div>
           )}
 
           <div className="mt-4" style={{ color: active.text }}>
-            <h2 className="text-3xl font-black sm:text-4xl" style={{ color: active.text }}>{user.first_name} {user.last_name}</h2>
-            {user.nickname && <p className="mt-1 text-sm font-bold opacity-75">“{user.nickname}”</p>}
-            {user.profile_description && <p className="mt-3 max-w-xl text-sm leading-7 opacity-90">{user.profile_description}</p>}
-            {user.quote && <blockquote className="mt-4 border-l-2 pl-4 text-sm italic opacity-90" style={{ borderColor: active.accent }}>“{user.quote}”</blockquote>}
+            <h2 className="break-words text-xl font-black sm:text-4xl" style={{ color: active.text }}>{user.first_name} {user.last_name}</h2>
+            {user.nickname && <p className="mt-1 text-xs font-bold opacity-75 sm:text-sm">“{user.nickname}”</p>}
+            {user.profile_description && <p className="mt-2 max-w-xl text-xs leading-5 opacity-90 sm:mt-3 sm:text-sm sm:leading-7">{user.profile_description}</p>}
+            {user.quote && <blockquote className="mt-3 border-l-2 pl-3 text-xs italic opacity-90 sm:mt-4 sm:pl-4 sm:text-sm" style={{ borderColor: active.accent }}>“{user.quote}”</blockquote>}
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid gap-2 sm:mt-6 sm:gap-3 sm:grid-cols-3">
             {[
               { label: 'Dzimšanas diena', value: formatBirthDate(user.date_of_birth), icon: '🎂' },
               { label: 'Vārda diena', value: user.namedays?.map((item) => `${item.name} – ${formatDate(item.date)}`).join(' • ') || '', icon: '✦' },
               { label: 'Uzvārda diena', value: user.surnamedays?.map((item) => `${item.name} – ${formatDate(item.date)}`).join(' • ') || '', icon: '◆' },
             ].map((item) => item.value ? (
-              <div key={item.label} className={`rounded-2xl border p-4 shadow-sm ${birthday && item.label === 'Dzimšanas diena' ? 'birthday-date-card border-[#f2c879]/70 ring-2 ring-[#f2c879]/20' : 'border-white/20'}`} style={{ background: active.surface, color: active.text }}>
-                <div className="mb-2 text-xl" style={{ color: active.accent }}>{item.icon}</div>
+              <div key={item.label} className={`rounded-2xl border p-2.5 shadow-sm sm:p-4 ${birthday && item.label === 'Dzimšanas diena' ? 'birthday-date-card border-[#f2c879]/70 ring-2 ring-[#f2c879]/20' : 'border-white/20'}`} style={{ background: active.surface, color: active.text }}>
+                <div className="mb-1 text-base sm:mb-2 sm:text-xl" style={{ color: active.accent }}>{item.icon}</div>
                 <div className="text-[11px] font-black uppercase opacity-65">{item.label}</div>
-                <div className="mt-1 text-sm font-bold">{item.value}</div>
+                <div className="mt-0.5 text-xs font-bold sm:mt-1 sm:text-sm">{item.value}</div>
               </div>
             ) : null)}
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2 sm:mt-4 sm:gap-3 sm:grid-cols-2">
             {user.location_visible && user.location && (
-              <div className="rounded-2xl border border-white/20 p-4" style={{ background: active.surface, color: active.text }}>
+              <div className="rounded-2xl border border-white/20 p-3 sm:p-4" style={{ background: active.surface, color: active.text }}>
                 <div className="text-xs font-black uppercase opacity-65">Dzīvesvieta</div>
-                <div className="mt-1 text-sm font-bold">📍 {user.location}</div>
+                <div className="mt-1 text-xs font-bold sm:text-sm">📍 {user.location}</div>
               </div>
             )}
             {user.hobbies && (
-              <div className="rounded-2xl border border-white/20 p-4" style={{ background: active.surface, color: active.text }}>
+              <div className="rounded-2xl border border-white/20 p-3 sm:p-4" style={{ background: active.surface, color: active.text }}>
                 <div className="text-xs font-black uppercase opacity-65">Hobiji un intereses</div>
-                <div className="mt-1 text-sm font-bold">{user.hobbies}</div>
+                <div className="mt-1 text-xs font-bold sm:text-sm">{user.hobbies}</div>
               </div>
             )}
             {user.extra_info && (
-              <div className="rounded-2xl border border-white/20 p-4 sm:col-span-2" style={{ background: active.surface, color: active.text }}>
+              <div className="rounded-2xl border border-white/20 p-3 sm:col-span-2 sm:p-4" style={{ background: active.surface, color: active.text }}>
                 <div className="text-xs font-black uppercase opacity-65">Papildu informācija</div>
-                <div className="mt-1 whitespace-pre-wrap text-sm font-bold">{user.extra_info}</div>
+                <div className="mt-1 whitespace-pre-wrap text-xs font-bold sm:text-sm">{user.extra_info}</div>
               </div>
             )}
           </div>
