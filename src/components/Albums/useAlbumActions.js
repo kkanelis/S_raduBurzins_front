@@ -276,7 +276,9 @@ function useAlbumActions({
       setShowAddPhotoPanel(false);
       setMessage("Foto pievienota veiksmīgi.");
     } catch (requestError) {
-      setError(requestError?.response?.data?.message || "Neizdevās pievienot foto.");
+      setError(requestError?.response?.status === 429
+        ? "Pārāk daudz pieprasījumu, uzgaidi minūti"
+        : requestError?.response?.data?.message || "Neizdevās pievienot foto.");
     } finally {
       setUploadingPhoto(false);
     }

@@ -59,7 +59,6 @@ function AlbumDetailsFields({ formData, users, sharedUsersLabel, onChange, onTog
                         <span className="block text-sm font-semibold text-dark-purple">
                           {user.first_name} {user.last_name}
                         </span>
-                        <span className="block text-xs text-muted">{user.is_admin ? "Administrators" : "Lietotājs"}</span>
                       </span>
                       <span className={`rounded-full px-2 py-1 text-xs font-bold ${checked ? "bg-medium-purple text-white" : "bg-gray-100 text-gray-600"}`}>
                         {checked ? "Pievienots" : "Pievienot"}
