@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import api from "../../services/api";
+import { compressImage } from "../../utils/compressImage";
 
 const emptyForm = {
   title: "",
@@ -99,10 +100,15 @@ function useAlbumActions({
       : previous.filter((_, photoIndex) => photoIndex !== index)));
   };
 
-  const handleGallerySelection = (event) => {
+  const handleGallerySelection = async (event) => {
     const files = Array.from(event.target.files || []);
     if (files.length === 0) return;
-    setPhotos((previous) => [...previous, ...files.map((file) => createPhotoEntry(file))]);
+    try {
+      const compressed = await Promise.all(files.map((file) => compressImage(file)));
+      setPhotos((previous) => [...previous, ...compressed.map((file) => createPhotoEntry(file))]);
+    } catch {
+      setError("Neizdevās apstrādāt fotoattēlus.");
+    }
     event.target.value = "";
   };
 

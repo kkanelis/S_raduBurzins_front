@@ -1,9 +1,54 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PushNotificationSettings from './PushNotificationSettings';
 import CalendarReminderSettings from './CalendarReminderSettings';
+import api from '../../services/api';
+import { useAuth } from '../../context/useAuth';
 
 function Settings() {
+  const { logout } = useAuth();
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [password, setPassword] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const changePassword = async (event) => {
+    event.preventDefault();
+    setLoading(true);
+    setMessage('');
+    setError('');
+    try {
+      const response = await api.put('/api/user/password', {
+        current_password: currentPassword,
+        password,
+        password_confirmation: passwordConfirmation,
+      });
+      setMessage(response.data.message);
+      setCurrentPassword('');
+      setPassword('');
+      setPasswordConfirmation('');
+    } catch (requestError) {
+      setError(Object.values(requestError.response?.data?.errors || {}).flat()[0] || requestError.response?.data?.message || 'Neizdevās nomainīt paroli.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const logoutAll = async () => {
+    setLoading(true);
+    setError('');
+    setMessage('');
+    try {
+      await api.post('/api/logout-all');
+      await logout();
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'Neizdevās izrakstīties no visām ierīcēm.');
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="mx-auto w-full max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
       <header className="mb-5 flex items-center gap-4 rounded-[1.75rem] border border-white/80 bg-white/85 p-5 shadow-[0_18px_55px_rgba(45,35,46,.07)] sm:mb-6 sm:p-7">
@@ -29,6 +74,32 @@ function Settings() {
         <div className="rounded-[1.75rem] border border-white/80 bg-white/90 p-5 shadow-[0_18px_55px_rgba(45,35,46,.07)] sm:p-6">
           <CalendarReminderSettings />
         </div>
+        <section className="rounded-[1.75rem] border border-white/80 bg-white/90 p-5 shadow-[0_18px_55px_rgba(45,35,46,.07)] sm:p-6">
+          <div className="eyebrow">Parole</div>
+          <h2 className="mt-1 text-xl font-black text-dark-purple">Nomainīt paroli</h2>
+          <form onSubmit={changePassword} className="mt-4 space-y-4">
+            {message && <p role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{message}</p>}
+            {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
+            <label className="grid gap-2 text-sm font-bold text-dark-purple">Pašreizējā parole
+              <input type="password" name="current_password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required className="input-field" />
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-dark-purple">Jaunā parole
+              <input type="password" name="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} className="input-field" />
+            </label>
+            <label className="grid gap-2 text-sm font-bold text-dark-purple">Atkārtot jauno paroli
+              <input type="password" name="password_confirmation" autoComplete="new-password" value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} required minLength={8} className="input-field" />
+            </label>
+            <button type="submit" disabled={loading} className="btn-primary w-full py-3 disabled:opacity-70">{loading ? 'Saglabā...' : 'Nomainīt paroli'}</button>
+          </form>
+        </section>
+        <section className="rounded-[1.75rem] border border-[#eadbd8] bg-[#fffafa] p-5 shadow-[0_18px_55px_rgba(45,35,46,.07)] sm:p-6">
+          <div className="eyebrow">Sesijas</div>
+          <h2 className="mt-1 text-xl font-black text-dark-purple">Visas ierīces</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">Izrakstīsies no šīs un visām citām ierīcēm, kurās konts pašlaik ir pieslēgts.</p>
+          <button type="button" disabled={loading} onClick={logoutAll} className="mt-5 w-full rounded-xl border border-red-200 bg-white px-4 py-3 text-sm font-black text-red-800 hover:bg-red-50 disabled:opacity-70">
+            Izrakstīties no visām ierīcēm
+          </button>
+        </section>
         <aside className="lg:col-span-2">
           <Link
             to="/profile"

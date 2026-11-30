@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import CalendarDayDetails from './CalendarDayDetails';
-import CreateSpecialDay from './CreateSpecialDay';
 import { calendarMonthQueryKey, fetchCalendarMonth } from './calendarApi';
 import { formatDateKey, getMonthMatrix } from './calendarUtils';
+
+const CreateSpecialDay = lazy(() => import('./CreateSpecialDay'));
 
 const MONTH_NAMES = [
   'janvāris',
@@ -398,16 +399,18 @@ function Calendar() {
       </div>
 
       {showCreateModal && (
-        <CreateSpecialDay
-          initialDate={selectedDate}
-          onClose={() => setShowCreateModal(false)}
-          onSuccess={() => {
-            queryClient.invalidateQueries({ queryKey: ['calendar-month'] });
-            queryClient.invalidateQueries({ queryKey: ['special-days'] });
-            queryClient.invalidateQueries({ queryKey: ['user-special-days'] });
-            setShowCreateModal(false);
-          }}
-        />
+        <Suspense fallback={<div className="fixed inset-0 z-[1200] grid place-items-center bg-black/20"><div className="card">Ielādē notikuma formu...</div></div>}>
+          <CreateSpecialDay
+            initialDate={selectedDate}
+            onClose={() => setShowCreateModal(false)}
+            onSuccess={() => {
+              queryClient.invalidateQueries({ queryKey: ['calendar-month'] });
+              queryClient.invalidateQueries({ queryKey: ['special-days'] });
+              queryClient.invalidateQueries({ queryKey: ['user-special-days'] });
+              setShowCreateModal(false);
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );

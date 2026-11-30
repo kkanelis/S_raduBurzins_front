@@ -74,10 +74,8 @@ function NavBar() {
       api.get('/api/user/special-days').catch(() => ({ data: [] })),
     ]).then(([usersResponse, eventsResponse]) => {
       if (!active) return;
-      const now = new Date();
-      const monthDay = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const users = usersResponse.data?.users || usersResponse.data || [];
-      setCalendarBadge(users.some((item) => item.date_of_birth?.slice(5, 10) === monthDay));
+      setCalendarBadge(users.some((item) => item.birthday === true));
       const events = Array.isArray(eventsResponse.data) ? eventsResponse.data : eventsResponse.data?.events || [];
       setEventBadge(events.length > 0);
     });

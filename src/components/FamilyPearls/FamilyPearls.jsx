@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import api from "../../services/api";
 import BasePopup from "../BasePopoup";
 import PrivateImage from "../PrivateImage";
@@ -44,7 +44,7 @@ function FamilyPearls() {
     }
   };
 
-  const loadPearls = async (page = 1) => {
+  const loadPearls = useCallback(async (page = 1) => {
     setLoading(true);
     setError("");
     try {
@@ -62,7 +62,7 @@ function FamilyPearls() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search, categoryId]);
 
   useEffect(() => {
     loadOptions();
@@ -71,7 +71,7 @@ function FamilyPearls() {
   useEffect(() => {
     const timeout = window.setTimeout(() => loadPearls(1), 200);
     return () => window.clearTimeout(timeout);
-  }, [search, categoryId]);
+  }, [loadPearls]);
 
   const changeForm = (event) => {
     const { name, value, type, checked } = event.target;

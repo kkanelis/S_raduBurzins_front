@@ -1,3 +1,5 @@
+import { compressImage } from "../../utils/compressImage";
+
 function AlbumPhotoBatchForm({ photos, photoPreviewUrls, onAddRow, onRemoveRow, onGallerySelection, onUpdateField }) {
   return (
     <div className="rounded-2xl border border-dashed border-medium-purple/25 bg-white/70 p-4">
@@ -96,7 +98,11 @@ function AlbumPhotoBatchForm({ photos, photoPreviewUrls, onAddRow, onRemoveRow, 
                     <input
                       type="file"
                       accept="image/*"
-                      onChange={(event) => onUpdateField(index, "image", event.target.files?.[0] || null)}
+                      onChange={async (event) => {
+                        const file = event.target.files?.[0];
+                        if (!file) return;
+                        onUpdateField(index, "image", await compressImage(file));
+                      }}
                       className="sr-only"
                     />
                   </label>

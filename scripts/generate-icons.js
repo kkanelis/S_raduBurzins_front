@@ -17,3 +17,18 @@ for (const size of sizes) {
 
   console.log(`Izveidota ${size}x${size} ikona`)
 }
+
+await sharp(source)
+  .resize(384, 384)
+  .extend({
+    top: 64,
+    bottom: 64,
+    left: 64,
+    right: 64,
+    background: '#302832',
+  })
+  .resize(512, 512)
+  .png()
+  .toFile(`${output}/rb-icon-maskable-512.png`)
+
+console.log('Izveidota maskable 512x512 ikona')

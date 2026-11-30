@@ -166,6 +166,12 @@ function Login() {
                             </button>
                         </form>
 
+                        <p className="mt-4 text-center text-sm">
+                            <Link to="/forgot-password" className="font-bold text-medium-purple underline underline-offset-4">
+                                Aizmirsu paroli
+                            </Link>
+                        </p>
+
                         <p className="mt-7 text-center text-sm text-muted">
                             Vēl nav konta?{' '}
                             <Link to="/register" className="font-extrabold text-medium-purple underline decoration-medium-purple/30 underline-offset-4 transition hover:decoration-medium-purple">

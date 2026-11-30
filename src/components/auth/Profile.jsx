@@ -4,6 +4,7 @@ import { useAuth } from '../../context/useAuth';
 import api from '../../services/api';
 import { defaultProfileDesign, profileDesignThemes, resolveProfileDesign } from '../../config/profileDesigns';
 import { ProfileCard } from '../Users/UsersProfiles';
+import { compressImage } from '../../utils/compressImage';
 
 const inputClassName = 'w-full min-w-0 rounded-xl border border-[#e3dfd8] bg-[#fdfcf9] px-4 py-3 text-sm text-[#2d232e] shadow-sm outline-none transition placeholder:text-[#918894] focus:border-[#534b52] focus:bg-white focus:ring-4 focus:ring-[#534b52]/10';
 
@@ -214,7 +215,7 @@ function ProfilePreview({ formData, design, avatarSrc, coverSrc, namedays, surna
 function ImageUpload({ label, hint, file, existing, removed, onFile, onRemove, compact = false }) {
   const [dragging, setDragging] = useState(false);
   const [fileError, setFileError] = useState('');
-  const acceptFile = (selected) => {
+  const acceptFile = async (selected) => {
     if (!selected) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(selected.type)) {
       setFileError('Izvēlies JPG, PNG vai WebP attēlu.');
@@ -224,8 +225,17 @@ function ImageUpload({ label, hint, file, existing, removed, onFile, onRemove, c
       setFileError('Attēls pārsniedz 8 MB ierobežojumu.');
       return;
     }
-    setFileError('');
-    onFile(selected);
+    try {
+      const compressed = await compressImage(selected);
+      if (compressed.size > 8192 * 1024) {
+        setFileError('Attēls pārsniedz 8 MB ierobežojumu.');
+        return;
+      }
+      setFileError('');
+      onFile(compressed);
+    } catch {
+      setFileError('Neizdevās apstrādāt attēlu. Izvēlies citu failu.');
+    }
   };
   return (
     <div>
@@ -264,6 +274,7 @@ function Profile() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
 
   const avatarSrc = useLocalImage(user, 'avatar', avatarFile, removeAvatar);
   const coverSrc = useLocalImage(user, 'cover', coverFile, removeCover);
@@ -330,6 +341,7 @@ function Profile() {
     try {
       const payload = new FormData();
       Object.entries(formData).forEach(([key, value]) => payload.append(key, typeof value === 'boolean' ? (value ? '1' : '0') : (value ?? '')));
+      if (formData.email !== user.email) payload.append('current_password', currentPassword);
       payload.append('profile_design', JSON.stringify(profileDesign));
       payload.append('_method', 'PUT');
       if (avatarFile) payload.append('avatar', avatarFile);
@@ -464,6 +476,17 @@ function Profile() {
                 {activeTab === 'info' && (
                   <div className="grid gap-5">
                     <div><h2 className="text-xl font-black text-[#2d232e]">Profila informācija</h2><p className="mt-1 text-sm text-[#7a727c]">Ievadi to, ko vēlies parādīt ģimenes locekļiem.</p></div>
+                    <label className="grid gap-2">
+                      <span className="text-xs font-black text-[#534b52]">E-pasts</span>
+                      <input type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={inputClassName} />
+                    </label>
+                    {formData.email !== user.email && (
+                      <label className="grid gap-2">
+                        <span className="text-xs font-black text-[#534b52]">Pašreizējā parole</span>
+                        <input type="password" name="current_password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required className={inputClassName} />
+                        <span className="text-xs text-[#817983]">Nepieciešama, lai apstiprinātu e-pasta adreses maiņu.</span>
+                      </label>
+                    )}
                     <label className="grid gap-2"><span className="text-xs font-black text-[#534b52]">Profila apraksts</span><textarea name="profile_description" value={formData.profile_description} onChange={handleChange} rows={4} maxLength={1000} className={`${inputClassName} resize-none`} placeholder="Pastāsti par sevi..." /></label>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <label className="grid gap-2"><span className="text-xs font-black text-[#534b52]">Iesauka</span><input name="nickname" value={formData.nickname} onChange={handleChange} className={inputClassName} /></label>

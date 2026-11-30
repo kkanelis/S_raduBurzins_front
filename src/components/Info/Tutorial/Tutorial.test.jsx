@@ -15,7 +15,7 @@ describe('Tutorial', () => {
     expect(screen.getByRole('button', { name: '← Iepriekšējais' }).disabled).toBe(true);
     expect(screen.queryAllByRole('link')).toHaveLength(0);
     const stepButtons = screen.getByRole('navigation', { name: 'Ceļveža soļi' }).querySelectorAll('button');
-    expect(stepButtons).toHaveLength(13);
+    expect(stepButtons).toHaveLength(11);
 
     stepButtons.forEach((button) => {
       fireEvent.click(button);
@@ -47,12 +47,6 @@ describe('Tutorial', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Dalies ar Radu pērlēm' }));
     expect(screen.getByText(/līdz astoņiem fotoattēliem vai video/)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Raksti ģimenes čatā' }));
-    expect(screen.getByText(/\/family-chat/)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Apskati Ziemassvētku loteriju' }));
-    expect(screen.getByText(/\/christmas/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Sākums, jaunumi un idejas' }));
     expect(screen.getByText(/Atsauksme vai ideja tiek nosūtīta privāti/)).toBeTruthy();

@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import api from '../../services/api';
-import CreateSpecialDay from '../../components/Calendar/CreateSpecialDay';
 import MyEventEditor from './MyEventEditor';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+
+const CreateSpecialDay = lazy(() => import('../Calendar/CreateSpecialDay'));
 
 function MyEvents() {
   const queryClient = useQueryClient();
@@ -241,14 +242,16 @@ function MyEvents() {
       </div>
 
       {showCreateModal && (
-        <CreateSpecialDay
-          onClose={() => setShowCreateModal(false)}
-          onSuccess={(created) => {
-            queryClient.setQueryData(["user-special-days"], (current = []) => [created, ...current]);
-            queryClient.invalidateQueries({ queryKey: ["special-days"] });
-            setShowCreateModal(false);
-          }}
-        />
+        <Suspense fallback={<div className="fixed inset-0 z-[1200] grid place-items-center bg-black/20"><div className="card">Ielādē notikuma formu...</div></div>}>
+          <CreateSpecialDay
+            onClose={() => setShowCreateModal(false)}
+            onSuccess={(created) => {
+              queryClient.setQueryData(["user-special-days"], (current = []) => [created, ...current]);
+              queryClient.invalidateQueries({ queryKey: ["special-days"] });
+              setShowCreateModal(false);
+            }}
+          />
+        </Suspense>
       )}
 
       {selectedEvent && (
