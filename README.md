@@ -59,7 +59,7 @@ VITE_REVERB_SCHEME=http
 
 Reverb klienta atslēgai `VITE_REVERB_APP_KEY` jāsakrīt ar backend `.env` `REVERB_APP_KEY`. `VITE_REVERB_HOST`, `VITE_REVERB_PORT` un `VITE_REVERB_SCHEME` jāatbilst backend Reverb iestatījumiem. Vides mainīgie tiek nolasīti būvēšanas/palaišanas laikā; pēc `.env` maiņas Vite serveri pārstartē.
 
-Vite proxy darbojas tikai izstrādes serverī. Produkcijas būvē pēc noklusējuma izmanto `https://api.raduburzins.lv`; ja vajadzīga cita adrese, pirms būvēšanas iestati `VITE_API_BASE_URL`. `VITE_REVERB_*` produkcijas vērtības jānorāda pirms `npm run build`.
+Vite proxy darbojas tikai izstrādes serverī. `.env.production` norāda produkcijas API `https://api.raduburzins.lv`; ja vajadzīga cita adrese, maini `VITE_API_BASE_URL`. `VITE_REVERB_*` produkcijas vērtības jānorāda pirms `npm run build`.
 
 Web Push iestatījumam `VITE_VAPID_PUBLIC_KEY` jābūt tādai pašai publiskajai atslēgai kā backend `VAPID_PUBLIC_KEY`. Frontendā nekad neievieto `VAPID_PRIVATE_KEY`. Push paziņojumu reģistrēšanai un instalēšanai vajadzīgs HTTPS; `localhost` ir izņēmums tikai lokālai izstrādei.
 
