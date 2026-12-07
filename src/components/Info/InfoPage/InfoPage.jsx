@@ -123,18 +123,18 @@ function InfoPage() {
               {updates.map((update, index) => (
                 <article
                   key={update.title}
-                  className={`rounded-2xl border p-4 sm:p-5 ${
+                  className={`site-update-card rounded-2xl border p-4 sm:p-5 ${
                     index === 0
-                      ? 'border-[#d9c9e8] bg-gradient-to-br from-[#f7f2fb] to-white'
+                      ? 'site-update-card-featured border-[#d9c9e8] bg-gradient-to-br from-[#f7f2fb] to-white'
                       : 'border-[#ece8ef] bg-white/80'
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eee7f5] text-xl">
+                    <span aria-hidden="true" className="site-update-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eee7f5] text-xl">
                       {update.icon}
                     </span>
                     <div className="min-w-0">
-                      <span className="inline-flex rounded-full bg-[#f0ebf4] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#684b82]">
+                      <span className="site-update-label inline-flex rounded-full bg-[#f0ebf4] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#684b82]">
                         {index === 0 ? 'Jaunākais' : update.label}
                       </span>
                       <h3 className="mt-2 text-base font-black text-dark-purple">{update.title}</h3>

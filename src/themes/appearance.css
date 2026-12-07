@@ -292,6 +292,24 @@ html[data-appearance="dark"] .home-updates-link:hover {
   background: #3a3340 !important;
 }
 
+html[data-appearance="dark"] .site-update-card {
+  border-color: var(--border-soft) !important;
+  background: var(--surface-strong) !important;
+}
+
+html[data-appearance="dark"] .site-update-card-featured {
+  background: linear-gradient(135deg, #302b35, #29262f) !important;
+}
+
+html[data-appearance="dark"] .site-update-icon,
+html[data-appearance="dark"] .site-update-label {
+  background: #3a3340 !important;
+}
+
+html[data-appearance="dark"] .site-update-label {
+  color: #e7d8f1 !important;
+}
+
 html[data-appearance="dark"] .today-name-day-tag {
   background: #28334c !important;
   color: #d7e0ff !important;
