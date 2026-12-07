@@ -11,6 +11,8 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import GuestOnlyRoute from "./components/auth/GuestOnlyRoute";
 import Footer from "./components/Footer/Footer";
 import PwaInstallPrompt from "./components/PwaInstallPrompt";
+import { SeasonProvider } from "./context/SeasonProvider";
+import { AppearanceProvider } from "./context/AppearanceProvider";
 import "./index.css";
 
 const Info = lazy(() => import("./components/Info/InfoPage/InfoPage"));
@@ -69,18 +71,19 @@ const AppContent = () => {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-warm-beige via-off-white to-[var(--bg-2)] flex flex-col">
-      {user && <NavBar />}
-      <div className={user ? "flex flex-1" : "flex-1"}>
-        <main className={`app-main flex-1 w-full ${user ? "has-navigation" : ""}`}>
-          <Suspense
-            fallback={
-              <div className="section-shell py-10">
-                <div className="card">Ielādē lapu...</div>
-              </div>
-            }
-          >
-            <Routes>
+    <SeasonProvider>
+      <div className="site-shell min-h-screen flex flex-col">
+        {user && <NavBar />}
+        <div className={user ? "flex flex-1" : "flex-1"}>
+          <main className={`app-main flex-1 w-full ${user ? "has-navigation" : ""}`}>
+            <Suspense
+              fallback={
+                <div className="section-shell py-10">
+                  <div className="card">Ielādē lapu...</div>
+                </div>
+              }
+            >
+              <Routes>
               <Route path="/" element={user ? <RegWelcome /> : <Welcome />} />
               <Route
                 path="/login"
@@ -198,13 +201,14 @@ const AppContent = () => {
                 }
               />
               <Route path="*" element={<div className="section-shell py-10"><section className="card mx-auto max-w-lg text-center"><h1 className="text-3xl font-black text-dark-purple">404 - lapa nav atrasta</h1><p className="mt-3 text-sm text-muted">Norādītā adrese šajā vietnē nepastāv.</p><a href="/" className="btn-primary mt-5 inline-flex px-5 py-3">Uz sākumu</a></section></div>} />
-            </Routes>
-          </Suspense>
-        </main>
+              </Routes>
+            </Suspense>
+          </main>
+        </div>
+        {user && <div className="app-footer"><Footer /></div>}
+        <PwaInstallPrompt enabled={Boolean(user)} />
       </div>
-      {user && <div className="app-footer"><Footer /></div>}
-      <PwaInstallPrompt enabled={Boolean(user)} />
-    </div>
+    </SeasonProvider>
   );
 };
 
@@ -213,7 +217,9 @@ function App() {
     <ErrorBoundary>
       <AuthProvider>
         <Router>
-          <AppContent />
+          <AppearanceProvider>
+            <AppContent />
+          </AppearanceProvider>
         </Router>
       </AuthProvider>
     </ErrorBoundary>

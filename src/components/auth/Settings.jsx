@@ -4,9 +4,13 @@ import PushNotificationSettings from './PushNotificationSettings';
 import CalendarReminderSettings from './CalendarReminderSettings';
 import api from '../../services/api';
 import { useAuth } from '../../context/useAuth';
+import { useSeason } from '../../context/useSeason';
+import { useAppearance } from '../../context/useAppearance';
 
 function Settings() {
   const { logout } = useAuth();
+  const { decorationsEnabled, setDecorationsEnabled } = useSeason();
+  const { appearance, setAppearance } = useAppearance();
   const [currentPassword, setCurrentPassword] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
@@ -63,11 +67,36 @@ function Settings() {
         <div className="min-w-0">
           <div className="eyebrow">Konts un ierīce</div>
           <h1 className="section-title mt-1">Iestatījumi</h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted">Pārvaldi paziņojumus un personīgā profila informāciju vienuviet.</p>
+          <p className="mt-1 max-w-2xl text-sm text-muted">Pārvaldi paziņojumus, svētku noskaņu un personīgā profila informāciju vienuviet.</p>
         </div>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-2">
+        <section className="rounded-[1.75rem] border border-white/80 bg-white/90 p-5 shadow-[0_18px_55px_rgba(45,35,46,.07)] sm:p-6">
+          <div className="eyebrow">Izskats</div>
+          <h2 className="mt-1 text-xl font-black text-dark-purple">Motīvs un svētku noskaņa</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">
+            Izvēlies tumšo motīvu vai pielāgo sezonas dekorācijas. Svētku krāsu dizains paliek neatkarīgs no sniega iestatījuma.
+          </p>
+          <label className="mt-4 flex min-h-12 cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#e0ddcf] bg-[#f1f0ea] px-4 py-3 text-sm font-bold text-dark-purple">
+            <span>Tumšais motīvs</span>
+            <input
+              type="checkbox"
+              checked={appearance === 'dark'}
+              onChange={(event) => setAppearance(event.target.checked ? 'dark' : 'light')}
+              className="h-5 w-5 shrink-0 accent-[#2d232e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#534b52]"
+            />
+          </label>
+          <label className="mt-4 flex min-h-12 cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#e0ddcf] bg-[#f1f0ea] px-4 py-3 text-sm font-bold text-dark-purple">
+            <span>Svētku noskaņa (sniegs un dekorācijas)</span>
+            <input
+              type="checkbox"
+              checked={decorationsEnabled}
+              onChange={(event) => setDecorationsEnabled(event.target.checked)}
+              className="h-5 w-5 shrink-0 accent-[#2d232e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#534b52]"
+            />
+          </label>
+        </section>
         <div className="rounded-[1.75rem] border border-white/80 bg-white/90 p-5 shadow-[0_18px_55px_rgba(45,35,46,.07)] sm:p-6">
           <PushNotificationSettings />
         </div>

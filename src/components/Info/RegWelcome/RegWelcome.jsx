@@ -7,6 +7,7 @@ import {
   fetchCalendarMonth,
   getCalendarMonthsInRange,
 } from '../../Calendar/calendarApi';
+import { useSeason } from '../../../context/useSeason';
 
 function formatDateKey(date) {
   const year = date.getFullYear();
@@ -16,6 +17,7 @@ function formatDateKey(date) {
 }
 
 function RegWelcome() {
+  const { theme, HomeBanner } = useSeason();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const todayKey = formatDateKey(today);
@@ -116,6 +118,7 @@ function RegWelcome() {
 
       <div className="section-shell relative py-5 sm:py-8 lg:py-10">
         <div className="space-y-4 sm:space-y-5">
+          {HomeBanner && <HomeBanner theme={theme} />}
           <section className="card surface-strong p-4 sm:p-6">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
@@ -130,7 +133,7 @@ function RegWelcome() {
               </div>
               <Link
                 to="/info#site-updates"
-                className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl border border-[#d9c9e8] bg-[#f7f2fb] px-4 py-2.5 text-sm font-bold text-[#563b70] no-underline shadow-sm transition hover:-translate-y-0.5 hover:bg-[#eee7f5] hover:shadow-md sm:self-center"
+                className="home-updates-link inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl border border-white/80 bg-white/90 px-4 py-2.5 text-sm font-bold text-[#563b70] no-underline shadow-sm transition hover:-translate-y-0.5 hover:bg-[#eee7f5] hover:shadow-md sm:self-center"
               >
                 <span aria-hidden="true">✨</span>
                 Jaunākie atjauninājumi
@@ -267,7 +270,7 @@ function RegWelcome() {
                     {todaysNameDays.length > 0 ? (
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {todaysNameDays.map((name, index) => (
-                          <span key={`${name}-${index}`} className="rounded-md bg-[#f0ebf4] px-2.5 py-1.5 text-sm font-semibold text-dark-purple">
+                          <span key={`${name}-${index}`} className="today-name-day-tag rounded-md bg-[#f0ebf4] px-2.5 py-1.5 text-sm font-semibold text-dark-purple">
                             {name}
                           </span>
                         ))}
@@ -282,7 +285,7 @@ function RegWelcome() {
                     {todaysSurnameDays.length > 0 ? (
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {todaysSurnameDays.map((surname, index) => (
-                          <span key={`${surname}-${index}`} className="rounded-md bg-[#f4eee9] px-2.5 py-1.5 text-sm font-semibold text-dark-purple">
+                          <span key={`${surname}-${index}`} className="today-surname-day-tag rounded-md bg-[#f4eee9] px-2.5 py-1.5 text-sm font-semibold text-dark-purple">
                             {surname}
                           </span>
                         ))}

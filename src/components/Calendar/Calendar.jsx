@@ -2,7 +2,8 @@ import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'rea
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import CalendarDayDetails from './CalendarDayDetails';
 import { calendarMonthQueryKey, fetchCalendarMonth } from './calendarApi';
-import { formatDateKey, getMonthMatrix } from './calendarUtils';
+import { formatDateKey, getMonthMatrix, getSeasonalHoliday } from './calendarUtils';
+import { useSeason } from '../../context/useSeason';
 
 const CreateSpecialDay = lazy(() => import('./CreateSpecialDay'));
 
@@ -33,7 +34,7 @@ const emptyDay = (date) => ({
   events: [],
 });
 
-function getDayChips(day) {
+function getDayChips(day, seasonalHoliday) {
   const chips = [];
   const seen = new Set();
 
@@ -63,6 +64,9 @@ function getDayChips(day) {
     );
   });
   day.events.forEach((event) => addChip('event', event.title));
+  if (seasonalHoliday) {
+    chips.unshift({ type: 'seasonal', label: seasonalHoliday.label });
+  }
 
   return chips;
 }
@@ -72,6 +76,7 @@ function dateFromKey(value) {
 }
 
 function Calendar() {
+  const { themeKey } = useSeason();
   const queryClient = useQueryClient();
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -256,7 +261,8 @@ function Calendar() {
 
                     const dateKey = formatDateKey(date);
                     const day = monthDays[dateKey] || emptyDay(dateKey);
-                    const chips = getDayChips(day);
+                    const seasonalHoliday = getSeasonalHoliday(date, themeKey);
+                    const chips = getDayChips(day, seasonalHoliday);
                     const isToday = formatDateKey(new Date()) === dateKey;
                     const isSelected = selectedDateKey === dateKey;
                     const isMine = day.birthdays.some((person) => person.is_me)
@@ -294,6 +300,7 @@ function Calendar() {
                         className={[
                           'calendar-day-button',
                           priority ? `calendar-day-${priority}` : '',
+                          seasonalHoliday ? 'calendar-day-seasonal' : '',
                           isWeekend && !priority ? 'calendar-day-weekend' : '',
                           isSelected ? 'calendar-day-selected' : '',
                           isMine ? 'calendar-day-mine' : '',
@@ -343,6 +350,12 @@ function Calendar() {
                   <span aria-hidden="true" className="calendar-legend-dot calendar-legend-dot-event" />
                   Ģimenes notikums
                 </span>
+                {themeKey === 'christmas' && (
+                  <span className="calendar-legend-item">
+                    <span aria-hidden="true" className="calendar-legend-dot calendar-legend-dot-seasonal" />
+                    Ziemassvētki
+                  </span>
+                )}
               </div>
             </section>
 

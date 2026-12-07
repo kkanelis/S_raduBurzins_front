@@ -65,6 +65,17 @@ export const profileDesignThemes = {
     frame: 'classic',
     decorations: 'geometric',
   },
+  christmas: {
+    key: 'christmas',
+    label: 'Ziemassvētki',
+    description: 'Mūžzaļi toņi, ogu akcents un zeltītas svētku detaļas.',
+    background: '#2f4a3c',
+    accent: '#c9a24d',
+    surface: '#f8f6f0',
+    text: '#2d232e',
+    frame: 'ornate',
+    decorations: 'elegant',
+  },
 };
 
 export const defaultProfileDesign = {

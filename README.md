@@ -63,6 +63,19 @@ Vite proxy darbojas tikai izstrādes serverī. `.env.production` norāda produkc
 
 Web Push iestatījumam `VITE_VAPID_PUBLIC_KEY` jābūt tādai pašai publiskajai atslēgai kā backend `VAPID_PUBLIC_KEY`. Frontendā nekad neievieto `VAPID_PRIVATE_KEY`. Push paziņojumu reģistrēšanai un instalēšanai vajadzīgs HTTPS; `localhost` ir izņēmums tikai lokālai izstrādei.
 
+## Izskata motīvi
+
+Iestatījumos lietotājs var ieslēgt tumšo motīvu. Izvēle tiek saglabāta šajā pārlūkā un darbojas neatkarīgi no administratora ieslēgtā sezonas motīva; tumšais motīvs un Ziemassvētku akcenti var būt aktīvi vienlaikus.
+
+## Kā pievienot svētku dizainu
+
+Piezīme: dinamiskais imports ielādē sezonas moduli lietotnē tikai aktīva dizaina vai priekšskatījuma laikā, taču pašreizējā Workbox precache konfigurācija var lejupielādēt šos atsevišķos chunkus PWA instalēšanas laikā.
+
+1. Izveido `src/themes/{atslēga}/index.js` un `src/themes/{atslēga}/{atslēga}.css`. CSS izmanto selektoru `html[data-season="{atslēga}"]`, lai dizains neietekmētu parasto lapas režīmu.
+2. Eksportē dizaina komponentes no `index.js` un pievieno dinamisku `import()` kartē `src/themes/seasonThemes.js`. Šādi dizaina CSS un dekorācijas tiek ielādētas tikai aktīva dizaina vai priekšskatījuma laikā.
+3. Pievieno atslēgu un nosaukumu `raduBurzins_back/config/seasons.php`; `implemented` iestati `true` tikai pēc frontenda dizaina pabeigšanas. Pēc tam izveido vai atjaunini attiecīgo ierakstu Filament sadaļā **Dizains → Svētku dizaini**.
+4. Ja dizainam vajadzīgas sveiciena kartītes, atpakaļskaitīšana vai kalendāra atzīmes, eksportē tās pašā dizaina modulī un piesaisti tām `themeKey`.
+
 ## cPanel izvietošana
 
 Repozitorija `.cpanel.yml` publicē jau uzbūvēto `dist/` saturu mapē `/home2/raduburz/public_html`; pirms izvietošanas atjauno būvi ar `npm run build` un iekļauj atjaunoto `dist/` Git izmaiņās. cPanel Git Version Control repozitorijam jābūt uz `main` zara.

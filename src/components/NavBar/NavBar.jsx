@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import { useAuth } from '../../context/useAuth';
+import { useSeason } from '../../context/useSeason';
 import ProfileAvatar from '../auth/ProfileAvatar';
 
 const iconPaths = {
@@ -45,6 +46,7 @@ function NavItem({ to, icon, label, badge, collapsed = false }) {
 
 function NavBar() {
   const { user, logout } = useAuth();
+  const { themeKey } = useSeason();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(() => {
     try { return localStorage.getItem('rb-nav-collapsed') === 'true'; } catch { return false; }
@@ -55,6 +57,7 @@ function NavBar() {
   const sheetDragStart = useRef(0);
   const [calendarBadge, setCalendarBadge] = useState(false);
   const [eventBadge, setEventBadge] = useState(false);
+  const [lotteryEligible, setLotteryEligible] = useState(false);
   const sheetRef = useRef(null);
   const menuRef = useRef(null);
 
@@ -81,6 +84,28 @@ function NavBar() {
     });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (themeKey !== 'christmas') {
+      setLotteryEligible(false);
+      return undefined;
+    }
+
+    let active = true;
+    api.get('/api/christmas-lottery')
+      .then(() => {
+        if (active) setLotteryEligible(true);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setLotteryEligible(false);
+        if (error.response?.status !== 403) {
+          console.error('Neizdevās pārbaudīt Ziemassvētku izlozes piekļuvi.', error);
+        }
+      });
+
+    return () => { active = false; };
+  }, [themeKey]);
 
   useEffect(() => {
     if (!moreOpen) return undefined;
@@ -137,12 +162,13 @@ function NavBar() {
 
   const groups = [
     { label: 'Pamatā', links: [{ to: '/RegWelcome', label: 'Sākums', icon: 'home' }, { to: '/calendar', label: 'Kalendārs', icon: 'calendar', badge: calendarBadge }, { to: '/users', label: 'Lietotāji', icon: 'users' }] },
-    { label: 'Ģimenes saturs', links: [{ to: '/albums', label: 'Albumi', icon: 'albums' }, { to: '/family-pearls', label: 'Radu pērles', icon: 'pearls' }] },
+    { label: 'Ģimenes saturs', links: [{ to: '/albums', label: 'Albumi', icon: 'albums' }, { to: '/family-pearls', label: 'Radu pērles', icon: 'pearls' }, ...(themeKey === 'christmas' && lotteryEligible ? [{ to: '/christmas', label: 'Ziemassvētku izloze', icon: 'guide' }] : [])] },
     { label: 'Pārvaldība', links: [{ to: '/my-events', label: 'Mani notikumi', icon: 'events', badge: eventBadge }, { to: '/tutorial', label: 'Ceļvedis', icon: 'guide' }] },
   ];
 
   const bottomMoreLinks = [
     { to: '/family-pearls', label: 'Radu pērles', icon: 'pearls' },
+    ...(themeKey === 'christmas' && lotteryEligible ? [{ to: '/christmas', label: 'Ziemassvētku izloze', icon: 'guide' }] : []),
     { to: '/my-events', label: 'Mani notikumi', icon: 'events', badge: eventBadge },
     { to: '/tutorial', label: 'Ceļvedis', icon: 'guide' },
     { to: '/profile', label: 'Mans profils', icon: 'profile' },

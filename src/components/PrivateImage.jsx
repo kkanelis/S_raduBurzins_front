@@ -38,7 +38,7 @@ function PrivateImage({ src, alt, className, loading, decoding }) {
   }, [src, shouldLoad]);
 
   return (
-    <span ref={containerRef} className={`relative flex min-h-20 items-center justify-center overflow-hidden ${className || ""}`}>
+    <span ref={containerRef} className={`private-image relative flex min-h-20 items-center justify-center overflow-hidden ${className || ""}`}>
       {imageUrl && (
         <img
           src={imageUrl}
@@ -51,12 +51,12 @@ function PrivateImage({ src, alt, className, loading, decoding }) {
         />
       )}
       {status === "loading" && (
-        <span role="status" className="absolute inset-0 z-10 flex items-center justify-center px-2 text-center text-xs font-semibold text-muted" aria-live="polite">
+        <span role="status" className="private-image-status absolute inset-0 z-10 flex items-center justify-center px-2 text-center text-xs font-semibold text-muted" aria-live="polite">
           Ielādējas...
         </span>
       )}
       {status === "error" && (
-        <span role="status" className="absolute inset-0 z-10 flex items-center justify-center px-2 text-center text-xs font-semibold text-muted" aria-live="polite">
+        <span role="status" className="private-image-status absolute inset-0 z-10 flex items-center justify-center px-2 text-center text-xs font-semibold text-muted" aria-live="polite">
           Attēlu neizdevās ielādēt
         </span>
       )}

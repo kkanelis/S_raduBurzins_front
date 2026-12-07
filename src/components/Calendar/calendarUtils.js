@@ -5,6 +5,19 @@ export function formatDateKey(date) {
   return `${year}-${month}-${day}`;
 }
 
+const CHRISTMAS_HOLIDAYS = {
+  '12-24': 'Ziemassvētku vakars',
+  '12-25': 'Ziemassvētki',
+  '12-26': 'Otrie Ziemassvētki',
+};
+
+export function getSeasonalHoliday(date, seasonKey) {
+  if (seasonKey !== 'christmas') return null;
+  const monthDay = formatDateKey(date).slice(5);
+  const label = CHRISTMAS_HOLIDAYS[monthDay];
+  return label ? { label } : null;
+}
+
 export function formatMonthDayKey(date) {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');

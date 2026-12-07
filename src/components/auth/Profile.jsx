@@ -6,6 +6,7 @@ import { defaultProfileDesign, profileDesignThemes, resolveProfileDesign } from 
 import { ProfileCard } from '../Users/UsersProfiles';
 import { compressImage } from '../../utils/compressImage';
 import { useProfileMedia } from '../../utils/useProfileMedia';
+import { useSeason } from '../../context/useSeason';
 
 const inputClassName = 'w-full min-w-0 rounded-xl border border-[#e3dfd8] bg-[#fdfcf9] px-4 py-3 text-sm text-[#2d232e] shadow-sm outline-none transition placeholder:text-[#918894] focus:border-[#534b52] focus:bg-white focus:ring-4 focus:ring-[#534b52]/10';
 
@@ -239,6 +240,7 @@ function ImageUpload({ label, hint, file, existing, removed, onFile, onRemove, c
 
 function Profile() {
   const { user, checkAuth, logout, updateUser } = useAuth();
+  const { themeKey } = useSeason();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('design');
   const [previewMode, setPreviewMode] = useState('full');
@@ -436,14 +438,16 @@ function Profile() {
                   <div>
                     <div className="mb-5"><h2 className="text-xl font-black text-[#2d232e]">Izvēlies dizaina komplektu</h2><p className="mt-1 text-sm text-[#7a727c]">Katrs komplekts maina profila noskaņu, krāsas un dekorācijas.</p></div>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      {Object.entries(profileDesignThemes).map(([key, preset]) => (
+                      {Object.entries(profileDesignThemes)
+                        .filter(([key]) => key !== 'christmas' || themeKey === 'christmas' || profileDesign.theme === 'christmas')
+                        .map(([key, preset]) => (
                         <button key={key} type="button" onClick={() => selectTheme(key)} className={`group overflow-hidden rounded-2xl border text-left transition hover:-translate-y-1 hover:shadow-lg ${profileDesign.theme === key ? 'border-[#5f4e67] ring-2 ring-[#5f4e67]/15' : 'border-[#e8e3dc]'}`}>
                           <div className="relative h-28 overflow-hidden" style={{ background: `linear-gradient(135deg, ${preset.background}, ${preset.accent})` }}>
                             <div className="absolute inset-x-3 bottom-3 h-14 rounded-xl border border-white/25" style={{ background: preset.surface }} />
                             <div className="absolute bottom-5 left-6 h-12 w-12 rounded-full border-2 border-white/70" style={{ background: preset.accent }} />
                             {profileDesign.theme === key && <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-1 text-[10px] font-black text-[#534b52] shadow">Izvēlēts</span>}
                           </div>
-                          <div className="bg-white p-3"><div className="flex items-center justify-between"><span className="text-sm font-black text-[#2d232e]">{preset.label}</span><span className="flex gap-1"><i className="h-3 w-3 rounded-full border" style={{ background: preset.background }} /><i className="h-3 w-3 rounded-full border" style={{ background: preset.accent }} /></span></div><p className="mt-1.5 text-xs leading-5 text-[#817983]">{preset.description}</p></div>
+                          <div className="bg-white p-3"><div className="flex items-center justify-between"><span className="text-sm font-black text-[#2d232e]">{preset.label}</span><span className="flex gap-1"><i className="h-3 w-3 rounded-full border" style={{ background: preset.background }} /><i className="h-3 w-3 rounded-full border" style={{ background: preset.accent }} /></span></div>                          <p className="mt-1.5 text-xs leading-5 text-[#716875]">{preset.description}</p></div>
                         </button>
                       ))}
                     </div>
@@ -472,7 +476,7 @@ function Profile() {
                       <label className="grid gap-2">
                         <span className="text-xs font-black text-[#534b52]">Pašreizējā parole</span>
                         <input type="password" name="current_password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required className={inputClassName} />
-                        <span className="text-xs text-[#817983]">Nepieciešama, lai apstiprinātu e-pasta adreses maiņu.</span>
+                        <span className="text-xs text-[#716875]">Nepieciešama, lai apstiprinātu e-pasta adreses maiņu.</span>
                       </label>
                     )}
                     <label className="grid gap-2"><span className="text-xs font-black text-[#534b52]">Profila apraksts</span><textarea name="profile_description" value={formData.profile_description} onChange={handleChange} rows={4} maxLength={1000} className={`${inputClassName} resize-none`} placeholder="Pastāsti par sevi..." /></label>
