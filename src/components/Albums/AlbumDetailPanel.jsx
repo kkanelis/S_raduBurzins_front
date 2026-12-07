@@ -151,7 +151,13 @@ function AlbumDetailPanel({
             className="group min-w-0 overflow-hidden rounded-lg border border-[#e4e8e1] bg-white text-left transition hover:border-[#bdcdbf] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#66836b]/30"
           >
             <div className="aspect-[4/3] overflow-hidden bg-[#edf1eb]">
-              <PrivateImage src={photo.image_path} alt={photo.title} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+              <PrivateImage
+                src={photo.image_path}
+                alt={photo.title}
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                loading={index === 0 ? undefined : "lazy"}
+                decoding="async"
+              />
             </div>
             <div className="min-w-0 p-3 sm:p-4">
               <div className="flex min-w-0 items-center justify-between gap-2">

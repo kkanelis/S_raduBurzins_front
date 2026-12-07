@@ -1,7 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../services/api";
+import { useElementInView } from "../utils/useElementInView";
 
-function PrivateImage({ src, alt, className }) {
+function PrivateImage({ src, alt, className, loading, decoding }) {
+  const containerRef = useRef(null);
+  const isInView = useElementInView(containerRef, loading === "lazy");
+  const shouldLoad = loading !== "lazy" || isInView;
   const [imageUrl, setImageUrl] = useState("");
   const [status, setStatus] = useState("loading");
 
@@ -10,9 +14,9 @@ function PrivateImage({ src, alt, className }) {
     let objectUrl = "";
 
     setImageUrl("");
-    setStatus(src ? "loading" : "empty");
+    setStatus(!src ? "empty" : shouldLoad ? "loading" : "idle");
 
-    if (!src) {
+    if (!src || !shouldLoad) {
       return () => controller.abort();
     }
 
@@ -31,15 +35,17 @@ function PrivateImage({ src, alt, className }) {
       controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [src]);
+  }, [src, shouldLoad]);
 
   return (
-    <span className={`relative flex min-h-20 items-center justify-center overflow-hidden ${className || ""}`}>
+    <span ref={containerRef} className={`relative flex min-h-20 items-center justify-center overflow-hidden ${className || ""}`}>
       {imageUrl && (
         <img
           src={imageUrl}
           alt={alt}
           className={`relative z-0 ${className || ""}`}
+          loading={loading}
+          decoding={decoding}
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
         />

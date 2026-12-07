@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
-import avatar from '../../assets/rb-avatar.svg';
+import avatar from '../../assets/rb-avatar_v2.svg';
 
 function Login() {
     const [email, setEmail] = useState('');
@@ -23,7 +23,7 @@ function Login() {
 
         try {
             await login(email, password);
-            navigate('/RegWelcome');
+            navigate('/');
         } catch (err) {
             const fieldError = Object.values(err.response?.data?.errors || {}).flat()[0];
             setError(fieldError || err.response?.data?.message || 'Neizdevās pieslēgties. Pārbaudiet e-pastu un paroli.');

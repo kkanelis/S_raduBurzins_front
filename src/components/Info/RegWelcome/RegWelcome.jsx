@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import api from '../../../services/api';
@@ -16,11 +16,6 @@ function formatDateKey(date) {
 }
 
 function RegWelcome() {
-  const [feedbackType, setFeedbackType] = useState('Ideja');
-  const [feedbackMessage, setFeedbackMessage] = useState('');
-  const [feedbackStatus, setFeedbackStatus] = useState('');
-  const [sendingFeedback, setSendingFeedback] = useState(false);
-
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const todayKey = formatDateKey(today);
@@ -114,28 +109,6 @@ function RegWelcome() {
     : surnameDaysResponse?.[todayKey] || [];
   const loadingToday = loadingCurrentMonth || loadingSurnameDays;
   const todayError = currentMonthError || surnameDaysError;
-
-  const submitFeedback = async (event) => {
-    event.preventDefault();
-    setSendingFeedback(true);
-    setFeedbackStatus('');
-
-    try {
-      const response = await api.post('/api/feedback', {
-        type: feedbackType,
-        message: feedbackMessage,
-      });
-      setFeedbackMessage('');
-      setFeedbackStatus(response.data.message);
-    } catch (error) {
-      const validationMessage = Object.values(error.response?.data?.errors || {}).flat()[0];
-      setFeedbackStatus(
-        validationMessage || error.response?.data?.message || 'Neizdevās nosūtīt ziņu. Mēģini vēlreiz.'
-      );
-    } finally {
-      setSendingFeedback(false);
-    }
-  };
 
   return (
     <div className="relative overflow-hidden">
@@ -323,87 +296,6 @@ function RegWelcome() {
             </section>
           </div>
 
-          <section className="overflow-hidden rounded-2xl border border-[#e6deeb] bg-white shadow-[0_16px_44px_rgba(47,32,58,0.08)]">
-            <div className="grid lg:grid-cols-[minmax(230px,0.72fr)_minmax(0,1.8fr)]">
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#30213c] via-[#523c68] to-[#75598d] px-5 py-6 text-white sm:px-7 sm:py-7">
-                <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full border border-white/10" />
-                <div aria-hidden="true" className="pointer-events-none absolute -right-3 -top-5 h-24 w-24 rounded-full border border-white/10" />
-                <div className="relative">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-xl" aria-hidden="true">✦</span>
-                  <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-white/70">Tava balss ir svarīga</p>
-                  <h2 className="mt-2 text-2xl font-black leading-tight sm:text-3xl text-white">Atsauksmes un idejas</h2>
-                  <p className="mt-3 max-w-sm text-sm leading-6 text-white/80">
-                    Kas tev patīk? Ko varētu uzlabot? Uzraksti ziņu saņems vietnes veidotājs.
-                  </p>
-                </div>
-              </div>
-
-              <form onSubmit={submitFeedback} className="space-y-5 p-5 sm:p-7 lg:p-8">
-                <fieldset>
-                  <legend className="mb-2.5 text-sm font-bold text-dark-purple">Ko vēlies nosūtīt?</legend>
-                  <div className="grid grid-cols-2 gap-2 sm:max-w-md">
-                    {[
-                      { value: 'Ideja', icon: '💡', description: 'Ieteikums jaunai iespējai' },
-                      { value: 'Atsauksme', icon: '💬', description: 'Viedoklis par vietni' },
-                    ].map((option) => (
-                      <button
-                        key={option.value}
-                        type="button"
-                        aria-pressed={feedbackType === option.value}
-                        onClick={() => setFeedbackType(option.value)}
-                        className={`rounded-xl border p-3 text-left transition ${
-                          feedbackType === option.value
-                            ? 'border-[#684b82] bg-[#f4eff8] ring-2 ring-[#684b82]/10'
-                            : 'border-[#e8e3e9] bg-white hover:border-[#cbbbd8] hover:bg-[#fbf9fc]'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2 text-sm font-extrabold text-dark-purple">
-                          <span aria-hidden="true">{option.icon}</span>
-                          {option.value}
-                        </span>
-                        <span className="mt-1 block text-xs leading-5 text-muted">{option.description}</span>
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <div>
-                  <div className="mb-2 flex items-center justify-between gap-3">
-                    <label htmlFor="feedback-message" className="text-sm font-bold text-dark-purple">Tava ziņa</label>
-                    <span className="text-xs text-muted">{feedbackMessage.length}/3000</span>
-                  </div>
-                  <textarea
-                    id="feedback-message"
-                    value={feedbackMessage}
-                    onChange={(event) => setFeedbackMessage(event.target.value)}
-                    required
-                    minLength={5}
-                    maxLength={3000}
-                    rows={4}
-                    placeholder="Pastāsti savu domu..."
-                    className="w-full resize-y rounded-xl border border-[#dedfd7] bg-[#fcfbfd] px-4 py-3 text-sm leading-6 text-dark-purple outline-none transition placeholder:text-muted/70 focus:border-[#684b82] focus:bg-white focus:ring-4 focus:ring-[#684b82]/10"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-3 border-t border-[#eeeaf0] pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs leading-5 text-muted">Ziņa tiks nosūtīta privāti vietnes veidotājam.</p>
-                  <button
-                    type="submit"
-                    disabled={sendingFeedback || feedbackMessage.trim().length < 5}
-                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#684b82] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#563b70] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
-                  >
-                    {sendingFeedback ? 'Sūta...' : 'Nosūtīt'}
-                    {!sendingFeedback && <span aria-hidden="true">→</span>}
-                  </button>
-                </div>
-                {feedbackStatus && (
-                  <p role="status" className="rounded-lg border border-[#d9ead9] bg-[#f1f8f1] px-3 py-2.5 text-sm font-medium text-[#315d39]">
-                    {feedbackStatus}
-                  </p>
-                )}
-              </form>
-            </div>
-          </section>
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import PrivateImage from "../PrivateImage";
+import { useDialogFocus } from "../../utils/useDialogFocus";
 
 function AlbumPhotoViewer({
   album,
@@ -16,14 +18,19 @@ function AlbumPhotoViewer({
   onEditPhoto,
   onDeletePhoto,
 }) {
+  const dialogRef = useRef(null);
+  useDialogFocus(dialogRef, onClose);
+
   return (
     <div className="modal-backdrop p-2 sm:p-4" onClick={onClose}>
       <div
         className="mx-auto flex h-full max-h-[96vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#151a16] text-white shadow-2xl"
         onClick={(event) => event.stopPropagation()}
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={photo.title || "Foto skatītājs"}
+        tabIndex={-1}
       >
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#1b221c] px-3 py-3 sm:px-5">
           <div className="min-w-0">
@@ -37,6 +44,7 @@ function AlbumPhotoViewer({
             </span>
             <button
               type="button"
+              data-dialog-initial-focus
               className="flex h-9 w-9 items-center justify-center rounded-md text-lg text-white/75 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40"
               onClick={onClose}
               aria-label="Aizvērt foto"

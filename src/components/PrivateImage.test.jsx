@@ -36,4 +36,37 @@ describe("PrivateImage", () => {
 
     expect((await screen.findByRole("img", { name: "Album photo" })).getAttribute("src")).toBe("blob:protected-image");
   });
+
+  it("waits until a lazy image approaches the viewport before fetching it", async () => {
+    let intersectionCallback;
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback) {
+        intersectionCallback = callback;
+      };
+
+      observe() {}
+
+      disconnect() {}
+    });
+    api.get.mockResolvedValue({ data: new Blob(["image"]) });
+
+    render(
+      <PrivateImage
+        src="/api/albums/1/photos/2/file"
+        alt="Album photo"
+        className="h-full"
+        loading="lazy"
+      />,
+    );
+
+    expect(api.get).not.toHaveBeenCalled();
+
+    act(() => intersectionCallback([{ isIntersecting: true }]));
+
+    expect((await screen.findByRole("img", { name: "Album photo" })).getAttribute("src")).toBe("blob:protected-image");
+    expect(api.get).toHaveBeenCalledWith(
+      "/api/albums/1/photos/2/file",
+      expect.objectContaining({ responseType: "blob" }),
+    );
+  });
 });

@@ -197,7 +197,7 @@ const AppContent = () => {
                   </ProtectedRoute>
                 }
               />
-              <Route path="*" element={<div className="section-shell py-10"><section className="card mx-auto max-w-lg text-center"><h1 className="text-3xl font-black text-dark-purple">404 — lapa nav atrasta</h1><p className="mt-3 text-sm text-muted">Norādītā adrese šajā vietnē nepastāv.</p><a href="/" className="btn-primary mt-5 inline-flex px-5 py-3">Uz sākumu</a></section></div>} />
+              <Route path="*" element={<div className="section-shell py-10"><section className="card mx-auto max-w-lg text-center"><h1 className="text-3xl font-black text-dark-purple">404 - lapa nav atrasta</h1><p className="mt-3 text-sm text-muted">Norādītā adrese šajā vietnē nepastāv.</p><a href="/" className="btn-primary mt-5 inline-flex px-5 py-3">Uz sākumu</a></section></div>} />
             </Routes>
           </Suspense>
         </main>

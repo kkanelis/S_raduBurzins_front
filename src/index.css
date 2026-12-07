@@ -315,7 +315,7 @@
     align-items: center;
     align-items: safe center;
     justify-content: center;
-    z-index: 50;
+    z-index: 120;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));

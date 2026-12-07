@@ -169,7 +169,7 @@ function Albums() {
 
           <div className="grid min-w-0 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
             <aside className="flex min-w-0 gap-3 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
-              {albums.map((album) => {
+              {albums.map((album, index) => {
                 const isActive = String(selectedAlbumId) === String(album.id);
                 return (
                   <button
@@ -187,7 +187,13 @@ function Albums() {
                   >
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#edf2ec] text-2xl">
                       {album.photos?.[0]?.image_path ? (
-                        <PrivateImage src={album.photos[0].image_path} alt="" className="h-full w-full object-cover" />
+                        <PrivateImage
+                          src={album.photos[0].image_path}
+                          alt=""
+                          className="h-full w-full object-cover"
+                          loading={index === 0 ? undefined : "lazy"}
+                          decoding="async"
+                        />
                       ) : (
                         album.emoji || "📷"
                       )}

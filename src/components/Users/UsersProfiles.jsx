@@ -1,32 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import api from '../../services/api';
 import { resolveProfileDesign } from '../../config/profileDesigns';
-
-function usePrivateImage(userId, kind, hasMedia) {
-  const [url, setUrl] = useState('');
-  useEffect(() => {
-    if (!userId || !hasMedia) {
-      setUrl('');
-      return undefined;
-    }
-    const controller = new AbortController();
-    let objectUrl = '';
-    setUrl('');
-    api.get(`/api/users/${userId}/${kind}`, { responseType: 'blob', signal: controller.signal })
-      .then(({ data }) => {
-        if (!controller.signal.aborted) {
-          objectUrl = URL.createObjectURL(data);
-          setUrl(objectUrl);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      controller.abort();
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [userId, kind, hasMedia]);
-  return url;
-}
+import { useElementInView } from '../../utils/useElementInView';
+import { useProfileMedia } from '../../utils/useProfileMedia';
 
 function formatDate(value) {
   if (!value) return '';
@@ -43,8 +19,8 @@ function formatBirthDate(value) {
 }
 
 function ProfilePopup({ user, onClose }) {
-  const avatarUrl = usePrivateImage(user.id, 'avatar', Boolean(user.avatar_path));
-  const coverUrl = usePrivateImage(user.id, 'cover', Boolean(user.cover_path));
+  const avatarUrl = useProfileMedia(user.id, 'avatar', user.updated_at, Boolean(user.avatar_path));
+  const coverUrl = useProfileMedia(user.id, 'cover', user.updated_at, Boolean(user.cover_path));
   const design = resolveProfileDesign(user.profile_design);
   const birthday = Boolean(user.birthday);
   const active = birthday ? { ...design, background: '#f5a2d5', accent: '#ffffff', surface: '#fff7ef', text: '#2d232e' } : design;
@@ -68,7 +44,7 @@ function ProfilePopup({ user, onClose }) {
 
   return (
     <div className="modal-backdrop profile-modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section role="dialog" aria-modal="true" aria-label={`${user.first_name} ${user.last_name} profils`} className="profile-modal-dialog relative w-full max-w-3xl overflow-y-auto rounded-2xl shadow-[0_30px_90px_rgba(20,12,20,0.35)] sm:rounded-[1.75rem]" style={{ backgroundColor: active.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.png)' : undefined, backgroundSize: 'cover', color: active.text }}>
+      <section role="dialog" aria-modal="true" aria-label={`${user.first_name} ${user.last_name} profils`} className="profile-modal-dialog relative w-full max-w-3xl overflow-y-auto rounded-2xl shadow-[0_30px_90px_rgba(20,12,20,0.35)] sm:rounded-[1.75rem]" style={{ backgroundColor: active.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: active.text }}>
         <button type="button" onClick={onClose} className="absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#2d232e]/75 text-xl text-white shadow-lg backdrop-blur sm:right-3 sm:top-3" aria-label="Aizvērt profilu">×</button>
 
         <div className="relative h-28 overflow-hidden sm:h-56" style={{ background: coverUrl && !birthday ? 'transparent' : `linear-gradient(135deg, ${active.accent}, ${active.background})` }}>
@@ -92,10 +68,10 @@ function ProfilePopup({ user, onClose }) {
           )}
           {birthday && (
             <>
-              <img src="/images/profile/birthday/confetti.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95" />
+              <img src="/images/profile/birthday/confetti.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95" />
               <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-[#fff1ad]/70 bg-[#fff4c7]/95 px-3 py-2 text-xs font-black text-[#6f4a16] shadow-[0_8px_24px_rgba(92,57,20,.18)] backdrop-blur">🎉 Šodien dzimšanas diena</div>
-              <img src="/images/profile/birthday/balloons.png" alt="" className="pointer-events-none absolute right-[-15px] bottom-[-18px] h-32 w-32 object-contain sm:bottom-[-34px] sm:h-48 sm:w-48" />
-              <img src="/images/profile/birthday/birthday-cake.png" alt="" className="pointer-events-none absolute bottom-[-16px] left-[44%] h-20 w-20 object-contain sm:bottom-[-28px] sm:h-28 sm:w-28" />
+              <img src="/images/profile/birthday/balloons.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute right-[-15px] bottom-[-18px] h-32 w-32 object-contain sm:bottom-[-34px] sm:h-48 sm:w-48" />
+              <img src="/images/profile/birthday/birthday-cake.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute bottom-[-16px] left-[44%] h-20 w-20 object-contain sm:bottom-[-28px] sm:h-28 sm:w-28" />
             </>
           )}
         </div>
@@ -237,8 +213,20 @@ function UsersProfiles() {
 }
 
 export function ProfileCard({ user, avatarOverride = '', coverOverride = '' }) {
-  const avatarUrl = usePrivateImage(user.id, 'avatar', Boolean(user.avatar_path));
-  const coverUrl = usePrivateImage(user.id, 'cover', Boolean(user.cover_path));
+  const cardRef = useRef(null);
+  const isInView = useElementInView(cardRef);
+  const avatarUrl = useProfileMedia(
+    user.id,
+    'avatar',
+    user.updated_at,
+    Boolean(user.avatar_path && isInView && !avatarOverride),
+  );
+  const coverUrl = useProfileMedia(
+    user.id,
+    'cover',
+    user.updated_at,
+    Boolean(user.cover_path && isInView && !coverOverride),
+  );
   const resolvedAvatarUrl = avatarOverride || avatarUrl;
   const resolvedCoverUrl = coverOverride || coverUrl;
   const kit = resolveProfileDesign(user.profile_design);
@@ -256,6 +244,7 @@ export function ProfileCard({ user, avatarOverride = '', coverOverride = '' }) {
 
   return (
     <div
+      ref={cardRef}
       className="flex h-[320px] w-full flex-col overflow-hidden rounded-[24px] border border-white/30 text-left shadow-[0_8px_30px_rgba(45,35,46,0.10)] transition duration-250 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_16px_38px_rgba(45,35,46,0.16)]"
       style={{ background: active.background, color: active.text }}
     >
@@ -305,10 +294,10 @@ export function ProfileCard({ user, avatarOverride = '', coverOverride = '' }) {
         )}
         {birthday && (
           <>
-            <img src="/images/profile/birthday/confetti.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
+            <img src="/images/profile/birthday/confetti.webp" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
             <span className="absolute right-3 top-3 z-10 rounded-full border border-[#fff1ad]/70 bg-[#fff4c7]/95 px-2.5 py-1.5 text-[10px] font-black text-[#6f4a16] shadow">Dzimšanas diena</span>
-            <img src="/images/profile/birthday/balloons.png" alt="" className="pointer-events-none absolute -bottom-7 right-[-8px] h-24 w-24 object-contain" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
-            <img src="/images/profile/birthday/birthday-cake.png" alt="" className="pointer-events-none absolute bottom-[-17px] left-[43%] h-16 w-16 object-contain" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
+            <img src="/images/profile/birthday/balloons.webp" alt="" className="pointer-events-none absolute -bottom-7 right-[-8px] h-24 w-24 object-contain" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
+            <img src="/images/profile/birthday/birthday-cake.webp" alt="" className="pointer-events-none absolute bottom-[-17px] left-[43%] h-16 w-16 object-contain" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
           </>
         )}
       </div>

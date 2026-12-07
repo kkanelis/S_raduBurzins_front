@@ -5,6 +5,7 @@ import api from '../../services/api';
 import { defaultProfileDesign, profileDesignThemes, resolveProfileDesign } from '../../config/profileDesigns';
 import { ProfileCard } from '../Users/UsersProfiles';
 import { compressImage } from '../../utils/compressImage';
+import { useProfileMedia } from '../../utils/useProfileMedia';
 
 const inputClassName = 'w-full min-w-0 rounded-xl border border-[#e3dfd8] bg-[#fdfcf9] px-4 py-3 text-sm text-[#2d232e] shadow-sm outline-none transition placeholder:text-[#918894] focus:border-[#534b52] focus:bg-white focus:ring-4 focus:ring-[#534b52]/10';
 
@@ -69,40 +70,27 @@ function isBirthday(value) {
 }
 
 function useLocalImage(user, kind, file, removed) {
-  const [src, setSrc] = useState('');
   const path = kind === 'avatar' ? user?.avatar_path : user?.cover_path;
+  const [localSrc, setLocalSrc] = useState('');
+  const remoteSrc = useProfileMedia(
+    user?.id,
+    kind,
+    user?.updated_at,
+    Boolean(!file && path && !removed),
+  );
 
   useEffect(() => {
-    let objectUrl = '';
-    if (file) {
-      objectUrl = URL.createObjectURL(file);
-      setSrc(objectUrl);
-      return () => URL.revokeObjectURL(objectUrl);
-    }
-    if (!user?.id || !path || removed) {
-      setSrc('');
+    if (!file) {
+      setLocalSrc('');
       return undefined;
     }
-    const controller = new AbortController();
-    api.get(`/api/users/${user.id}/${kind}`, {
-      responseType: 'blob',
-      signal: controller.signal,
-      params: { updated_at: user.updated_at || '' },
-    }).then(({ data }) => {
-      if (!controller.signal.aborted) {
-        objectUrl = URL.createObjectURL(data);
-        setSrc(objectUrl);
-      }
-    }).catch(() => {
-      if (!controller.signal.aborted) setSrc('');
-    });
-    return () => {
-      controller.abort();
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [file, kind, path, removed, user?.id, user?.updated_at]);
 
-  return src;
+    const objectUrl = URL.createObjectURL(file);
+    setLocalSrc(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [file]);
+
+  return file ? localSrc : removed ? '' : remoteSrc;
 }
 
 function DecorationLayer({ style }) {
@@ -152,7 +140,7 @@ function ProfilePreview({ formData, design, avatarSrc, coverSrc, namedays, surna
         <div><div className="text-[11px] font-black uppercase tracking-[0.16em] text-[#807783]">Profila priekšskatījums</div><p className="mt-1 text-xs text-muted">Izmaiņas redzamas uzreiz</p></div>
         <span className="rounded-full border border-white/80 bg-white px-3 py-1.5 text-xs font-bold text-[#534b52] shadow-sm">Mans profils</span>
       </div>
-      <article className="overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_24px_70px_rgba(45,35,46,.18)]" style={{ backgroundColor: colors.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.png)' : undefined, backgroundSize: 'cover', color: colors.text }}>
+      <article className="overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_24px_70px_rgba(45,35,46,.18)]" style={{ backgroundColor: colors.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: colors.text }}>
         <div className="relative h-44 overflow-hidden sm:h-52" style={{ background: `linear-gradient(135deg, ${colors.accent}, ${colors.background})` }}>
           {coverSrc && (
             <img
@@ -170,10 +158,10 @@ function ProfilePreview({ formData, design, avatarSrc, coverSrc, namedays, surna
           <DecorationLayer style={design.decorations} />
           {birthday && (
             <>
-              <img src="/images/profile/birthday/confetti.png" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95" />
+              <img src="/images/profile/birthday/confetti.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95" />
               <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-[#fff1ad]/70 bg-[#fff4c7]/95 px-3 py-2 text-xs font-black text-[#6f4a16] shadow-[0_8px_24px_rgba(92,57,20,.18)] backdrop-blur">🎉 Šodien dzimšanas diena</div>
-              <img src="/images/profile/birthday/balloons.png" alt="" className="pointer-events-none absolute right-[-18px] bottom-[-25px] h-44 w-44 object-contain" />
-              <img src="/images/profile/birthday/birthday-cake.png" alt="" className="pointer-events-none absolute bottom-[-28px] left-[44%] h-24 w-24 object-contain" />
+              <img src="/images/profile/birthday/balloons.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute right-[-18px] bottom-[-25px] h-44 w-44 object-contain" />
+              <img src="/images/profile/birthday/birthday-cake.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute bottom-[-28px] left-[44%] h-24 w-24 object-contain" />
             </>
           )}
         </div>

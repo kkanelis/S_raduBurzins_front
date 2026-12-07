@@ -128,11 +128,11 @@ const steps = [
   {
     title: 'Sākums, jaunumi un idejas',
     icon: '✨',
-    description: 'Sākumlapā redzami šodienas un tuvākie ģimenes datumi, kā arī vietnes jaunumi un atsauksmju forma.',
+    description: 'Sākumlapā redzami šodienas un tuvākie ģimenes datumi, bet vietnes jaunumi un atsauksmju forma atverama lapas apakšā.',
     tips: [
       'Pārskati šodienas vārda dienas, uzvārda dienas, ģimenes notikumus un tuvākos datumus.',
       'Spied “Jaunākie atjauninājumi”, lai atvērtu vietnes jaunumus un apskatītu pievienotās iespējas.',
-      'Sadaļā “Atsauksmes un idejas” izvēlies ziņas veidu, uzraksti vismaz piecus simbolus un spied “Nosūtīt”.',
+      'Kājenē spied “Iesniegt atsauksmi vai ideju”, izvēlies ziņas veidu, uzraksti vismaz piecus simbolus un spied “Nosūtīt”.',
       'Atsauksme vai ideja tiek nosūtīta privāti vietnes veidotājam.',
     ],
   },

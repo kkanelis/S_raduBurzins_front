@@ -154,23 +154,17 @@ function InfoPage() {
                 <span>Par ideju</span>
               </div>
               <p className="mt-4 text-sm leading-7 text-muted">
-                Šis projekts sākās ar to kad man (Kristam Kārlim Grundmanim) radās ideja par kopīgu kalendāru mūsu ģimenei,
-                lai vieglāk būtu pārskatīti visu kas visiem tuvojas protams ar iespēju pievienot arī svarīgus notikumus,
-                vai arī kādus baļukus vai tak ne? Tad nu es arī sāku veidot savu mazo projektu kas beigās izvērtās par nu bišķīt sarežģītāku
-                nekā sākumā biju iecerējis, protams viss arī ieildzinājās ilgāk nekā biju plānojis, bet nu tas tikai tāpēc lai pēctam 
-                būtu foršāk un lai viss būtu tā kā es un tu gribam, jo ja jau daru tad daru kārtīgi, vai ne?
+                Projekta ideja ir izveidot ģimenei vienotu digitālu vietu, kur pārskatīt kopīgo kalendāru,
+                svarīgus datumus un gaidāmos notikumus, kā arī ērti pievienot ģimenes pasākumus.
               </p>
               <p className="mt-4 text-sm leading-7 text-muted">
-                Bet veidojot šo mājaslapu es sapratu, ka varētu būt forši, ja šī vietne būtu ne tikai kalendārs, bet gan vieta,
-                kur varētu daudz ko interesantu izdarīt lai tikai nepaliktu par vienkāršu kalendāru, tāpēc arī tika/tiks 
-                pievienotas jaunas lietas kā piemēram ideju dēlis, kur varētu pierakstīt dažādas idejas, vai foto albūmu
-                kur varētu ielikt dažādas bildes kurās ir redzami dažādi notikumi kuri jau ir notikuši, vai arī kādu citu funkciju kas varētu
-                būt noderīga mums un mūsu ģimenei, jo kāpēc gan ne? Ja jau ir doma un iespēja, tad kāpēc gan neizmantot to, vai ne?
+                Projekta mērķis ir nodrošināt vairāk nekā tikai kalendāru — vienuviet apkopot ģimenei
+                noderīgus rīkus, piemēram, profilus, ideju dēli un fotoalbumu kopīgu atmiņu saglabāšanai.
+                Vietnes iespējas tiek papildinātas atbilstoši ģimenes vajadzībām.
               </p>
               <p className="mt-4 text-sm leading-7 text-muted">
-                Jaunās funkcijas tiks pievienotas pakāpeniski, jo nevajag jau visu uzreiz, ja nē viss būs un nekā jauna? Tas izklausas garlaicīgi,
-                tāpēc es gribu pievienot jaunas lietas pakāpeniski, lai būtu interesanti un lai vienmēr būtu kaut kas jauns ko izmēģināt jo jaunas 
-                lietas ir foršākas par vecām lietām, vai ne?
+                Rezultātā veidojas pārskatāma ģimenes vietne ikdienas plānošanai, svarīgas informācijas
+                apkopošanai un kopīgu atmiņu saglabāšanai.
               </p>
             </div>
           </section>
