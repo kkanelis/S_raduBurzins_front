@@ -68,7 +68,7 @@ function InfoPage() {
 
                 <h1 className="max-w-3xl text-4xl font-black leading-tight tracking-tight text-dark-purple sm:text-5xl lg:text-6xl">
                   Radu Burziņš
-                  <span className="block bg-gradient-to-r from-medium-purple via-light-purple to-[#12b5a6] bg-clip-text text-transparent">
+                  <span className="block bg-gradient-to-r from-[var(--medium-purple)] via-[var(--light-purple)] to-[#12b5a6] bg-clip-text text-transparent">
                     digitālā ģimenes vieta
                   </span>
                 </h1>
@@ -158,7 +158,7 @@ function InfoPage() {
                 svarīgus datumus un gaidāmos notikumus, kā arī ērti pievienot ģimenes pasākumus.
               </p>
               <p className="mt-4 text-sm leading-7 text-muted">
-                Projekta mērķis ir nodrošināt vairāk nekā tikai kalendāru — vienuviet apkopot ģimenei
+                Projekta mērķis ir nodrošināt vairāk nekā tikai kalendāru - vienuviet apkopot ģimenei
                 noderīgus rīkus, piemēram, profilus, ideju dēli un fotoalbumu kopīgu atmiņu saglabāšanai.
                 Vietnes iespējas tiek papildinātas atbilstoši ģimenes vajadzībām.
               </p>
