@@ -7,6 +7,7 @@ import { ProfileCard } from '../Users/UsersProfiles';
 import { compressImage } from '../../utils/compressImage';
 import { useProfileMedia } from '../../utils/useProfileMedia';
 import { useSeason } from '../../context/useSeason';
+import { formatBirthDate } from '../../utils/formatBirthDate';
 
 const inputClassName = 'w-full min-w-0 rounded-xl border border-[#e3dfd8] bg-[#fdfcf9] px-4 py-3 text-sm text-[#2d232e] shadow-sm outline-none transition placeholder:text-[#918894] focus:border-[#534b52] focus:bg-white focus:ring-4 focus:ring-[#534b52]/10';
 
@@ -54,13 +55,6 @@ function displayCalendarDate(value) {
   const [month, day] = value.split('-').map(Number);
   const names = ['janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs', 'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris'];
   return month && day ? `${day}. ${names[month - 1]}` : '';
-}
-
-function displayBirthDate(value) {
-  if (!value) return '';
-  const [year, month, day] = value.slice(0, 10).split('-').map(Number);
-  if (!year || !month || !day) return '';
-  return new Date(year, month - 1, day).toLocaleDateString('lv-LV', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function isBirthday(value) {
@@ -130,7 +124,7 @@ function ProfilePreview({ formData, design, avatarSrc, coverSrc, namedays, surna
     : resolved;
   const initials = `${formData.first_name?.[0] || ''}${formData.last_name?.[0] || ''}`.toUpperCase();
   const dateItems = [
-    { label: 'Dzimšanas diena', value: displayBirthDate(formData.date_of_birth), icon: '🎂' },
+    { label: 'Dzimšanas diena', value: formatBirthDate(formData.date_of_birth), icon: '🎂' },
     { label: 'Vārda diena', value: namedays.map((item) => `${item.name} – ${displayCalendarDate(item.date)}`).join(' · '), icon: '✦' },
     { label: 'Uzvārda diena', value: surnamedays.map((item) => `${item.name} – ${displayCalendarDate(item.date)}`).join(' · '), icon: '◆' },
   ].filter((item) => item.value);
@@ -141,7 +135,7 @@ function ProfilePreview({ formData, design, avatarSrc, coverSrc, namedays, surna
         <div><div className="text-[11px] font-black uppercase tracking-[0.16em] text-[#807783]">Profila priekšskatījums</div><p className="mt-1 text-xs text-muted">Izmaiņas redzamas uzreiz</p></div>
         <span className="rounded-full border border-white/80 bg-white px-3 py-1.5 text-xs font-bold text-[#534b52] shadow-sm">Mans profils</span>
       </div>
-      <article className="overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_24px_70px_rgba(45,35,46,.18)]" style={{ backgroundColor: colors.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: colors.text }}>
+      <article className="profile-design-preview overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_24px_70px_rgba(45,35,46,.18)]" style={{ backgroundColor: colors.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: colors.text }}>
         <div className="relative h-44 overflow-hidden sm:h-52" style={{ background: `linear-gradient(135deg, ${colors.accent}, ${colors.background})` }}>
           {coverSrc && (
             <img

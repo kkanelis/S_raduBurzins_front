@@ -3,19 +3,13 @@ import api from '../../services/api';
 import { resolveProfileDesign } from '../../config/profileDesigns';
 import { useElementInView } from '../../utils/useElementInView';
 import { useProfileMedia } from '../../utils/useProfileMedia';
+import { formatBirthDate } from '../../utils/formatBirthDate';
 
 function formatDate(value) {
   if (!value) return '';
   const [month, day] = value.split('-');
   const months = ['janvāris','februāris','marts','aprīlis','maijs','jūnijs','jūlijs','augusts','septembris','oktobris','novembris','decembris'];
   return `${Number(day)}. ${months[Number(month) - 1]}`;
-}
-
-function formatBirthDate(value) {
-  if (!value) return '';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('lv-LV', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function ProfilePopup({ user, onClose }) {
@@ -44,7 +38,7 @@ function ProfilePopup({ user, onClose }) {
 
   return (
     <div className="modal-backdrop profile-modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section role="dialog" aria-modal="true" aria-label={`${user.first_name} ${user.last_name} profils`} className="profile-modal-dialog relative w-full max-w-3xl overflow-y-auto rounded-2xl shadow-[0_30px_90px_rgba(20,12,20,0.35)] sm:rounded-[1.75rem]" style={{ backgroundColor: active.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: active.text }}>
+      <section role="dialog" aria-modal="true" aria-label={`${user.first_name} ${user.last_name} profils`} className="profile-design-preview profile-modal-dialog relative w-full max-w-3xl overflow-y-auto rounded-2xl shadow-[0_30px_90px_rgba(20,12,20,0.35)] sm:rounded-[1.75rem]" style={{ backgroundColor: active.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: active.text }}>
         <button type="button" onClick={onClose} className="absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#2d232e]/75 text-xl text-white shadow-lg backdrop-blur sm:right-3 sm:top-3" aria-label="Aizvērt profilu">×</button>
 
         <div className="relative h-28 overflow-hidden sm:h-56" style={{ background: coverUrl && !birthday ? 'transparent' : `linear-gradient(135deg, ${active.accent}, ${active.background})` }}>
@@ -245,7 +239,7 @@ export function ProfileCard({ user, avatarOverride = '', coverOverride = '' }) {
   return (
     <div
       ref={cardRef}
-      className="flex h-[320px] w-full flex-col overflow-hidden rounded-[24px] border border-white/30 text-left shadow-[0_8px_30px_rgba(45,35,46,0.10)] transition duration-250 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_16px_38px_rgba(45,35,46,0.16)]"
+      className="profile-design-preview flex h-[320px] w-full flex-col overflow-hidden rounded-[24px] border border-white/30 text-left shadow-[0_8px_30px_rgba(45,35,46,0.10)] transition duration-250 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_16px_38px_rgba(45,35,46,0.16)]"
       style={{ background: active.background, color: active.text }}
     >
       <div

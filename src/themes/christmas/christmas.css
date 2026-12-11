@@ -46,11 +46,11 @@ html[data-season="christmas"] .site-shell::before {
   animation: christmas-lights-glow 4s ease-in-out infinite alternate;
 }
 
-html[data-season="christmas"] .site-shell :is(h1, h2, h3, h4, .section-title) {
+html[data-season="christmas"] .site-shell :is(h1, h2, h3, h4, .section-title):not(.profile-design-preview *) {
   color: var(--season-pine);
 }
 
-html[data-season="christmas"][data-appearance="dark"] .site-shell :is(h1, h2, h3, h4, .section-title) {
+html[data-season="christmas"][data-appearance="dark"] .site-shell :is(h1, h2, h3, h4, .section-title):not(.profile-design-preview *) {
   color: var(--season-snow);
 }
 
@@ -58,13 +58,13 @@ html[data-season="christmas"] .site-shell .christmas-home-banner h2 {
   color: var(--season-snow);
 }
 
-html[data-season="christmas"] :is(.card, .surface-strong, .input-field, .text-area-field) {
+html[data-season="christmas"] :is(.card, .surface-strong, .input-field, .text-area-field):not(.profile-design-preview *) {
   border-color: color-mix(in srgb, var(--season-gold) 54%, transparent);
   background-color: var(--season-surface);
   box-shadow: 0 16px 42px color-mix(in srgb, var(--season-pine) 12%, transparent);
 }
 
-html[data-season="christmas"] :is(.bg-white, .bg-white\/75, .bg-white\/80, .bg-white\/85, .bg-white\/90) {
+html[data-season="christmas"] :is(.bg-white, .bg-white\/75, .bg-white\/80, .bg-white\/85, .bg-white\/90):not(.profile-design-preview *) {
   background-color: var(--season-surface);
 }
 
