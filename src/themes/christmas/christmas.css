@@ -46,11 +46,11 @@ html[data-season="christmas"] .site-shell::before {
   animation: christmas-lights-glow 4s ease-in-out infinite alternate;
 }
 
-html[data-season="christmas"] .site-shell :is(h1, h2, h3, h4, .section-title):not(.profile-design-preview *) {
+html[data-season="christmas"] .site-shell :is(h1, h2, h3, h4, .section-title):not(.profile-design-preview *):not(.profile-theme-isolated *) {
   color: var(--season-pine);
 }
 
-html[data-season="christmas"][data-appearance="dark"] .site-shell :is(h1, h2, h3, h4, .section-title):not(.profile-design-preview *) {
+html[data-season="christmas"][data-appearance="dark"] .site-shell :is(h1, h2, h3, h4, .section-title):not(.profile-design-preview *):not(.profile-theme-isolated *) {
   color: var(--season-snow);
 }
 
@@ -58,17 +58,17 @@ html[data-season="christmas"] .site-shell .christmas-home-banner h2 {
   color: var(--season-snow);
 }
 
-html[data-season="christmas"] :is(.card, .surface-strong, .input-field, .text-area-field):not(.profile-design-preview *) {
+html[data-season="christmas"] :is(.card, .surface-strong, .input-field, .text-area-field):not(.profile-design-preview *):not(.profile-theme-isolated *) {
   border-color: color-mix(in srgb, var(--season-gold) 54%, transparent);
   background-color: var(--season-surface);
   box-shadow: 0 16px 42px color-mix(in srgb, var(--season-pine) 12%, transparent);
 }
 
-html[data-season="christmas"] :is(.bg-white, .bg-white\/75, .bg-white\/80, .bg-white\/85, .bg-white\/90):not(.profile-design-preview *) {
+html[data-season="christmas"] :is(.bg-white, .bg-white\/75, .bg-white\/80, .bg-white\/85, .bg-white\/90):not(.profile-design-preview *):not(.profile-theme-isolated *) {
   background-color: var(--season-surface);
 }
 
-html[data-season="christmas"] :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+html[data-season="christmas"] :where(a, button, input, textarea, select, [tabindex]):focus-visible:not(.profile-theme-isolated *) {
   outline-color: var(--season-pine);
 }
 
@@ -183,7 +183,7 @@ html[data-season="christmas"] .mobile-sheet-links :is(a:hover, button:hover) {
   background: color-mix(in srgb, var(--season-snow) 12%, transparent);
 }
 
-html[data-season="christmas"] .btn-primary {
+html[data-season="christmas"] .btn-primary:not(.profile-theme-isolated *) {
   border: 1px solid color-mix(in srgb, var(--season-gold) 72%, transparent);
   background: linear-gradient(120deg, var(--season-pine), #26392f 64%, #753748);
   box-shadow: 0 12px 28px color-mix(in srgb, var(--season-pine) 24%, transparent);

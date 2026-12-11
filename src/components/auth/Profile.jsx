@@ -135,7 +135,7 @@ function ProfilePreview({ formData, design, avatarSrc, coverSrc, namedays, surna
         <div><div className="text-[11px] font-black uppercase tracking-[0.16em] text-[#807783]">Profila priekšskatījums</div><p className="mt-1 text-xs text-muted">Izmaiņas redzamas uzreiz</p></div>
         <span className="rounded-full border border-white/80 bg-white px-3 py-1.5 text-xs font-bold text-[#534b52] shadow-sm">Mans profils</span>
       </div>
-      <article className="profile-design-preview overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_24px_70px_rgba(45,35,46,.18)]" style={{ backgroundColor: colors.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: colors.text }}>
+      <article className="profile-design-preview profile-theme-isolated overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_24px_70px_rgba(45,35,46,.18)]" style={{ backgroundColor: colors.background, backgroundImage: birthday ? 'url(/images/profile/birthday/birthday-background.webp)' : undefined, backgroundSize: 'cover', color: colors.text }}>
         <div className="relative h-44 overflow-hidden sm:h-52" style={{ background: `linear-gradient(135deg, ${colors.accent}, ${colors.background})` }}>
           {coverSrc && (
             <img
@@ -361,7 +361,7 @@ function Profile() {
   ];
 
   return (
-    <div className="min-h-full bg-[radial-gradient(circle_at_top_right,rgba(83,75,82,.10),transparent_32%),linear-gradient(135deg,#f1f0ea,#faf9f6)] px-3 py-5 sm:px-6 sm:py-8">
+    <div className="profile-theme-isolated min-h-full bg-[radial-gradient(circle_at_top_right,rgba(83,75,82,.10),transparent_32%),linear-gradient(135deg,#f1f0ea,#faf9f6)] px-3 py-5 sm:px-6 sm:py-8">
       <div className="mx-auto max-w-7xl">
         <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div><div className="eyebrow">Mans profils</div><h1 className="mt-3 text-4xl font-black tracking-tight text-[#2d232e] sm:text-5xl">Mans profils</h1><p className="mt-2 text-sm text-[#716875]">Izveido savu unikālo ģimenes profilu.</p></div>
