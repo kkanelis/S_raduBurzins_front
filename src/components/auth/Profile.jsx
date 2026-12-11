@@ -7,7 +7,7 @@ import { ProfileCard } from '../Users/UsersProfiles';
 import { compressImage } from '../../utils/compressImage';
 import { useProfileMedia } from '../../utils/useProfileMedia';
 import { useSeason } from '../../context/useSeason';
-import { formatBirthDate } from '../../utils/formatBirthDate';
+import { formatBirthDate, getBirthDateParts } from '../../utils/formatBirthDate';
 
 const inputClassName = 'w-full min-w-0 rounded-xl border border-[#e3dfd8] bg-[#fdfcf9] px-4 py-3 text-sm text-[#2d232e] shadow-sm outline-none transition placeholder:text-[#918894] focus:border-[#534b52] focus:bg-white focus:ring-4 focus:ring-[#534b52]/10';
 
@@ -58,10 +58,10 @@ function displayCalendarDate(value) {
 }
 
 function isBirthday(value) {
-  if (!value) return false;
-  const [, month, day] = value.slice(0, 10).split('-');
-  const today = new Date();
-  return Number(month) === today.getMonth() + 1 && Number(day) === today.getDate();
+  const parts = getBirthDateParts(value);
+  if (!parts) return false;
+  const today = getBirthDateParts(new Date().toISOString());
+  return parts.month === today?.month && parts.day === today?.day;
 }
 
 function useLocalImage(user, kind, file, removed) {
