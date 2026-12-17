@@ -2,7 +2,12 @@ import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'rea
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import CalendarDayDetails from './CalendarDayDetails';
 import { calendarMonthQueryKey, fetchCalendarMonth } from './calendarApi';
-import { formatDateKey, getMonthMatrix, getSeasonalHoliday } from './calendarUtils';
+import {
+  SEASONAL_HOLIDAY_LEGEND_LABELS,
+  formatDateKey,
+  getMonthMatrix,
+  getSeasonalHoliday,
+} from './calendarUtils';
 import { useSeason } from '../../context/useSeason';
 
 const CreateSpecialDay = lazy(() => import('./CreateSpecialDay'));
@@ -350,10 +355,10 @@ function Calendar() {
                   <span aria-hidden="true" className="calendar-legend-dot calendar-legend-dot-event" />
                   Ģimenes notikums
                 </span>
-                {themeKey === 'christmas' && (
+                {SEASONAL_HOLIDAY_LEGEND_LABELS[themeKey] && (
                   <span className="calendar-legend-item">
                     <span aria-hidden="true" className="calendar-legend-dot calendar-legend-dot-seasonal" />
-                    Ziemassvētki
+                    {SEASONAL_HOLIDAY_LEGEND_LABELS[themeKey]}
                   </span>
                 )}
               </div>

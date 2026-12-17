@@ -35,11 +35,11 @@ html[data-season="christmas"] .site-shell::before {
   top: 0;
   right: 0;
   left: 0;
-  height: 13px;
+  height: 18px;
   background:
-    radial-gradient(circle, var(--season-berry) 0 3px, transparent 3.8px) 0 3px / 52px 10px repeat-x,
-    radial-gradient(circle, var(--season-gold) 0 2.5px, transparent 3.4px) 26px 3px / 52px 10px repeat-x,
-    linear-gradient(180deg, transparent 0 4px, color-mix(in srgb, var(--season-pine) 72%, transparent) 4px 6px, transparent 7px);
+    radial-gradient(circle, var(--season-berry) 0 4px, transparent 4.8px) 0 3px / 64px 16px repeat-x,
+    radial-gradient(circle, var(--season-gold) 0 3px, transparent 3.8px) 32px 3px / 64px 16px repeat-x,
+    linear-gradient(180deg, transparent 0 5px, color-mix(in srgb, var(--season-pine) 78%, transparent) 5px 8px, transparent 9px);
   content: "";
   filter: drop-shadow(0 1px 5px color-mix(in srgb, var(--season-gold) 45%, transparent));
   pointer-events: none;
@@ -54,8 +54,8 @@ html[data-season="christmas"][data-appearance="dark"] .site-shell :is(h1, h2, h3
   color: var(--season-snow);
 }
 
-html[data-season="christmas"] .site-shell .christmas-home-banner h2 {
-  color: var(--season-snow);
+html[data-season="christmas"] .site-shell .christmas-home-banner h2:not(.profile-design-preview *):not(.profile-theme-isolated *) {
+  color: var(--season-snow) !important;
 }
 
 html[data-season="christmas"] :is(.card, .surface-strong, .input-field, .text-area-field):not(.profile-design-preview *):not(.profile-theme-isolated *) {
@@ -122,7 +122,7 @@ html[data-season="christmas"] .nav-link:not(.nav-link-active):hover {
 html[data-season="christmas"] .nav-link-active,
 html[data-season="christmas"] .nav-link-active:hover {
   border: 1px solid var(--season-gold);
-  background: #2d232e;
+  background: var(--season-berry);
   color: #fff;
 }
 
@@ -167,6 +167,7 @@ html[data-season="christmas"] :is(.mobile-header, .mobile-bottom-nav, .mobile-sh
 }
 
 html[data-season="christmas"] .mobile-nav-active {
+  background: var(--season-berry);
   color: #fff;
 }
 
@@ -207,22 +208,50 @@ html[data-season="christmas"] .calendar-day-seasonal {
   overflow: hidden;
   border-color: var(--season-gold);
   background:
-    radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--season-gold) 36%, transparent) 0 3px, transparent 4px) 0 0 / 38px 38px,
+    radial-gradient(circle at 90% 20%, color-mix(in srgb, var(--season-berry) 90%, transparent) 0 5px, transparent 5.8px),
+    radial-gradient(circle at 96% 50%, color-mix(in srgb, var(--season-gold) 92%, transparent) 0 4px, transparent 4.8px),
+    radial-gradient(circle at 88% 78%, color-mix(in srgb, var(--season-gold) 82%, transparent) 0 3px, transparent 3.8px),
     linear-gradient(115deg, var(--season-pine), #26392f 62%, #713447);
   box-shadow: 0 18px 40px color-mix(in srgb, var(--season-pine) 24%, transparent);
+}
+
+.christmas-home-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.christmas-home-banner::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  background:
+    radial-gradient(circle, var(--season-berry) 0 3px, transparent 3.8px) 0 2px / 42px 10px repeat-x,
+    radial-gradient(circle, var(--season-gold) 0 2.5px, transparent 3.3px) 21px 2px / 42px 10px repeat-x,
+    linear-gradient(180deg, transparent 0 4px, color-mix(in srgb, var(--season-gold) 72%, transparent) 4px 6px, transparent 7px);
+  content: "";
+  pointer-events: none;
 }
 
 .christmas-home-banner::after {
   position: absolute;
   top: 50%;
   right: 5%;
-  color: color-mix(in srgb, var(--season-gold) 54%, transparent);
-  content: "✦";
+  z-index: 0;
+  content: "🎄";
   font-size: clamp(3.5rem, 8vw, 6.5rem);
   line-height: 1;
-  opacity: 0.3;
+  opacity: 0.7;
   pointer-events: none;
   transform: translateY(-50%);
+}
+
+@media (max-width: 640px) {
+  .christmas-home-banner::after {
+    right: 2%;
+    opacity: 0.24;
+  }
 }
 
 html[data-season="christmas"] .christmas-lottery-orb-one {
@@ -291,6 +320,8 @@ html[data-season="christmas"] .christmas-lottery .text-dark-purple {
 html[data-season="christmas"][data-season-decorations="off"] .site-shell::before,
 html[data-season="christmas"][data-season-decorations="off"] .sidebar-logo::after,
 html[data-season="christmas"][data-season-decorations="off"] .mobile-logo::after,
+html[data-season="christmas"][data-season-decorations="off"] .christmas-home-banner::before,
+html[data-season="christmas"][data-season-decorations="off"] .christmas-home-banner::after,
 html[data-season="christmas"][data-season-decorations="off"] .christmas-lottery-orb {
   display: none;
 }

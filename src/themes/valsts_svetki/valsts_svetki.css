@@ -1,0 +1,31 @@
+/* valsts_svetki: palette only. The site chrome, banner and decorations come from
+   ../shared/seasonalSkins.css, which maps these variables onto the UI. */
+
+html[data-season="valsts_svetki"] {
+  --season-primary: #9e2b33;
+  --season-primary-deep: #6f1d24;
+  --season-accent: #c9a24d;
+  --season-accent-deep: #7c2a2a;
+  --season-accent-soft: #f1dcae;
+  --season-ink: #fdf7f4;
+  --season-page: #f6eeea;
+  --season-page-top: #fbf4f1;
+  --season-page-bottom: #efe1dd;
+  --season-surface: #fffaf8;
+  --season-particle-color: #ffffff;
+  --season-symbol: "★";
+}
+
+html[data-season="valsts_svetki"][data-appearance="dark"] {
+  --season-primary: #d9737a;
+  --season-primary-deep: #4a1418;
+  --season-accent: #e0bb6d;
+  --season-accent-deep: #3d1216;
+  --season-accent-soft: #f3e1b6;
+  --season-page: #170f10;
+  --season-page-top: #221416;
+  --season-page-bottom: #120c0d;
+  --season-surface: #2a1b1d;
+  --season-ink: #f7efec;
+  --season-particle-color: #f5e5e2;
+}

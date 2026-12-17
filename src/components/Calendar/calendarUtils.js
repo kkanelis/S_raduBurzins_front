@@ -5,16 +5,51 @@ export function formatDateKey(date) {
   return `${year}-${month}-${day}`;
 }
 
-const CHRISTMAS_HOLIDAYS = {
-  '12-24': 'Ziemassvētku vakars',
-  '12-25': 'Ziemassvētki',
-  '12-26': 'Otrie Ziemassvētki',
+const SEASONAL_HOLIDAYS = {
+  christmas: {
+    '12-24': 'Ziemassvētku vakars',
+    '12-25': 'Ziemassvētki',
+    '12-26': 'Otrie Ziemassvētki',
+  },
+  lieldienas: {
+    '03-20': 'Pavasaris',
+    '04-05': 'Lieldienas',
+  },
+  janu: {
+    '06-23': 'Līgo vakars',
+    '06-24': 'Jāņi',
+  },
+  valsts_svetki: {
+    '11-18': 'Latvijas dzimšanas diena',
+    '11-11': 'Lāčplēša diena',
+  },
+  helovins: {
+    '10-31': 'Helovīns',
+  },
+  jaungads: {
+    '12-31': 'Vecgada vakars',
+    '01-01': 'Jaunais gads',
+  },
+  valentindiena: {
+    '02-14': 'Valentīndiena',
+  },
+};
+
+export const SEASONAL_HOLIDAY_LEGEND_LABELS = {
+  christmas: 'Ziemassvētki',
+  lieldienas: 'Lieldienas',
+  janu: 'Jāņi',
+  valsts_svetki: 'Valsts svētki',
+  helovins: 'Helovīns',
+  jaungads: 'Jaungads',
+  valentindiena: 'Valentīndiena',
 };
 
 export function getSeasonalHoliday(date, seasonKey) {
-  if (seasonKey !== 'christmas') return null;
+  const holidays = SEASONAL_HOLIDAYS[seasonKey];
+  if (!holidays) return null;
   const monthDay = formatDateKey(date).slice(5);
-  const label = CHRISTMAS_HOLIDAYS[monthDay];
+  const label = holidays[monthDay];
   return label ? { label } : null;
 }
 

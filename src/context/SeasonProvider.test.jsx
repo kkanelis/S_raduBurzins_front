@@ -81,7 +81,7 @@ describe('SeasonProvider', () => {
   });
 
   it('ignores a preview key that is not in the theme registry', () => {
-    renderSeasonProvider('/?season_preview=helovins');
+    renderSeasonProvider('/?season_preview=nezinams');
 
     expect(document.documentElement.dataset.season).toBeUndefined();
     expect(sessionStorage.getItem('rb-season-preview')).toBeNull();
